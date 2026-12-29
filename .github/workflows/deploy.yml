@@ -30,8 +30,7 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Refresh rankings data (manual dispatch or weekly schedule)
-        if: github.event_name != 'push'
+      - name: Refresh rankings data
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python ranking-refresh/refresh.py

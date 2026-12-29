@@ -23,7 +23,7 @@
 
 | 组件 | 位置 | 作用 |
 | --- | --- | --- |
-| **B. Pages + Actions** | `.github/workflows/deploy.yml`、`ranking-refresh/`、根目录 HTML | 手动或每周定时运行 `refresh.py`，校验后重建页面并部署到 GitHub Pages；`push` 时跳过抓取，直接用仓库内已生成的页面部署 |
+| **B. Pages + Actions** | `.github/workflows/deploy.yml`、`ranking-refresh/`、根目录 HTML | 每次运行（手动 / 每周定时 / push 到 main）都先执行 `refresh.py` 抓取并校验，再重建页面并部署到 GitHub Pages |
 | **C. Serverless 刷新 API** | `cloud-backend/` | 独立部署的单端口 HTTP 服务，按请求携带自己的 OpenRouter Key，返回最新快照 JSON；不存 Key、不改 Pages |
 
 页面按钮按约定只指向 Actions；C 不作为页面按钮的后端，而是给脚本、自动化或其他系统调用的刷新接口。
@@ -46,12 +46,12 @@ curl -X POST "https://api-ledger-refresh.app.workbuddy.host/api/refresh?sharecod
 `.github/workflows/deploy.yml`：
 
 1. **Checkout + Python 3.13**
-2. 当事件是 `workflow_dispatch` 或 `schedule` 时，用仓库 Secret `OPENROUTER_API_KEY` 运行 `python ranking-refresh/refresh.py`
+2. 用仓库 Secret `OPENROUTER_API_KEY` 运行 `python ranking-refresh/refresh.py`（手动、定时、push 都执行，保证线上数据不会被旧提交回退）
 3. 校验生成的 HTML 已注入快照和 Actions 链接、无残留占位符
 4. 组装 `_site/`：`index.html`、`data/snapshot.json`、`data/status.json`、`history/*.json`、`.nojekyll`
 5. 上传 Pages artifact 并部署
 
-`push` 到 `main` 只做第 3–5 步，不会调用 OpenRouter API。
+`push` 到 `main`、`workflow_dispatch`、每周定时都会执行完整刷新，因此线上页面始终来自同一次运行的新数据。
 
 ## 数据口径与校验
 
@@ -66,7 +66,7 @@ curl -X POST "https://api-ledger-refresh.app.workbuddy.host/api/refresh?sharecod
 ```text
 .
 ├─ .github/workflows/deploy.yml     # 手动 / 每周刷新 + Pages 部署
-├─ global-llm-api-ranking.html      # 生成后的单文件页面（提交到仓库，作为 push 部署源）
+├─ global-llm-api-ranking.html      # 本地生成/兜底页面（每次部署前都会在 Actions 中重新生成）
 ├─ ranking-refresh/
 │  ├─ refresh.py                    # 双通道抓取、校验、生成页面
 │  ├─ template.html                 # 页面模板（快照与 Actions 链接占位符）
