@@ -83,10 +83,10 @@ curl -X POST "https://api-ledger-refresh.app.workbuddy.host/api/refresh?sharecod
 
 ```bash
 # 1) 仅重新抓取并生成页面（读取环境变量 OPENROUTER_API_KEY）
-OPENROUTER_API_KEY=sk-or-v1-... python ranking-refresh/refresh.py
+OPENROUTER_API_KEY=sk-or-… python ranking-refresh/refresh.py
 
 # 2) 只做抓取与校验，不写任何文件
-OPENROUTER_API_KEY=sk-or-v1-... python ranking-refresh/refresh.py --check
+OPENROUTER_API_KEY=sk-or-… python ranking-refresh/refresh.py --check
 
 # 3) 本地起一个静态预览服务
 python -m http.server 8000

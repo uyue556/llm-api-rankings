@@ -14,10 +14,10 @@ A stateless HTTP service that runs the same dual-channel refresh engine as the G
 Send your own OpenRouter key in a request header:
 
 ```
-X-OpenRouter-Key: sk-or-v1-...
+X-OpenRouter-Key: sk-or-…
 ```
 
-`Authorization: Bearer sk-or-v1-...` is also accepted when the bearer value starts with `sk-or-`. Keys that do not start with `sk-or-` are ignored (the hosting proxy may inject its own bearer token).
+`Authorization: Bearer sk-or-…` is also accepted when the bearer value starts with `sk-or-`. Keys that do not start with `sk-or-` are ignored (the hosting proxy may inject its own bearer token).
 
 The key is used only in memory for the duration of that request, never persisted, and never included in responses or logs.
 
