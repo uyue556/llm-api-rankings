@@ -1,0 +1,43 @@
+{
+ "ok": true,
+ "message": "已重新核验，数据仍截至 2026-12-28",
+ "data_changed": false,
+ "last_refresh_at": "2026-12-30T03:20:32+08:00",
+ "last_success_at": "2026-12-30T03:20:32+08:00",
+ "data_date": "2026-12-28",
+ "issue": "2026 W52",
+ "duration_ms": 6405,
+ "checks": {
+  "key_valid": true,
+  "page_ok": true,
+  "official_ok": true,
+  "days_official": 7,
+  "tokens_verified": 19,
+  "tokens_total": 20,
+  "byok_exceptions": [
+   {
+    "name": "Hy4.1 flash",
+    "pageT": 18.2,
+    "officialT": 18.69,
+    "diffPct": 2.6
+   }
+  ],
+  "partial_coverage": [
+   {
+    "name": "Hy4 flash",
+    "pageT": 2.55,
+    "officialT": 2.38,
+    "diffPct": 7.4
+   }
+  ],
+  "mismatches": []
+ },
+ "summary": {
+  "dataDate": "2026-12-28",
+  "topModel": "DeepSeek V4.1 Flash 1214",
+  "topModelReq": 1571890479,
+  "topVendor": "DeepSeek",
+  "topVendorShare": 40.5
+ },
+ "notice": "已重新核验，数据仍截至 2026-12-28（最新完整日尚未更新）：调用冠军 DeepSeek V4.1 Flash 1214，厂商份额第一 DeepSeek 40.5%。"
+}

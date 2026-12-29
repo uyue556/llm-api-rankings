@@ -1,0 +1,584 @@
+{
+ "schemaVersion": 1,
+ "dataDate": "2026-12-28",
+ "window": {
+  "start": "2026-12-22",
+  "end": "2026-12-28",
+  "days": 7
+ },
+ "issue": {
+  "year": 2026,
+  "week": 52,
+  "label": "2026 W52",
+  "short": "W52"
+ },
+ "generatedAt": "2026-12-30T03:20:32+08:00",
+ "dataAsOf": "2026-12-29T19:20:28.961Z",
+ "sources": {
+  "page": {
+   "label": "OpenRouter 公开榜单页",
+   "url": "https://openrouter.ai/rankings",
+   "fetchedAt": "2026-12-30T03:20:32+08:00",
+   "weekBegin": "2026-12-21"
+  },
+  "api": {
+   "label": "OpenRouter Data API",
+   "rankingsAsOf": "2026-12-29T19:20:28.961Z",
+   "appsAsOf": "2026-12-29T19:20:30.610Z",
+   "keyTier": "free"
+  }
+ },
+ "checks": {
+  "key_valid": true,
+  "page_ok": true,
+  "official_ok": true,
+  "days_official": 7,
+  "tokens_verified": 19,
+  "tokens_total": 20,
+  "byok_exceptions": [
+   {
+    "name": "Hy4.1 flash",
+    "pageT": 18.2,
+    "officialT": 18.69,
+    "diffPct": 2.6
+   }
+  ],
+  "partial_coverage": [
+   {
+    "name": "Hy4 flash",
+    "pageT": 2.55,
+    "officialT": 2.38,
+    "diffPct": 7.4
+   }
+  ],
+  "mismatches": []
+ },
+ "models": [
+  {
+   "slug": "deepseek/deepseek-v4.1-flash-20261214",
+   "baseSlug": "deepseek/deepseek-v4.1-flash-20261214",
+   "name": "DeepSeek V4.1 Flash 1214",
+   "vendorKey": "deepseek",
+   "vendor": "DeepSeek",
+   "vendorZh": "深度求索 · DeepSeek",
+   "region": "cn",
+   "mono": "DS",
+   "brandBg": "#4D6BFE",
+   "brandFg": "#FFFFFF",
+   "req": 1571890479,
+   "tok": 124544876197200,
+   "chg": 3.2,
+   "byok": false,
+   "officialTok": 124544876197200
+  },
+  {
+   "slug": "openai/gpt-6-luna-20260922",
+   "baseSlug": "openai/gpt-6-luna-20260922",
+   "name": "GPT-6 Luna",
+   "vendorKey": "openai",
+   "vendor": "OpenAI",
+   "vendorZh": "美国 · OpenAI",
+   "region": "us",
+   "mono": "OA",
+   "brandBg": "#F4EFE3",
+   "brandFg": "#15160F",
+   "req": 830776916,
+   "tok": 7536421418161,
+   "chg": -7.9,
+   "byok": false,
+   "officialTok": 7536421418161
+  },
+  {
+   "slug": "deepseek/deepseek-v4.1-flash-20261017",
+   "baseSlug": "deepseek/deepseek-v4.1-flash-20261017",
+   "name": "DeepSeek V4.1 Flash 1017",
+   "vendorKey": "deepseek",
+   "vendor": "DeepSeek",
+   "vendorZh": "深度求索 · DeepSeek",
+   "region": "cn",
+   "mono": "DS",
+   "brandBg": "#4D6BFE",
+   "brandFg": "#FFFFFF",
+   "req": 826788941,
+   "tok": 27552178488770,
+   "chg": -37.3,
+   "byok": false,
+   "officialTok": 27552178488770
+  },
+  {
+   "slug": "typesafe/jev-1.13-20260917",
+   "baseSlug": "typesafe/jev-1.13-20260917",
+   "name": "Jev 1.13",
+   "vendorKey": "typesafe",
+   "vendor": "Typesafe",
+   "vendorZh": "海外 · Typesafe",
+   "region": "other",
+   "mono": "TS",
+   "brandBg": "#D9A21B",
+   "brandFg": "#15160F",
+   "req": 773114432,
+   "tok": 2534574921157,
+   "chg": -39.9,
+   "byok": false,
+   "officialTok": 2534574921157
+  },
+  {
+   "slug": "perplexity/pplx-decider-v1.3-20261112:free",
+   "baseSlug": "perplexity/pplx-decider-v1.3-20261112",
+   "name": "PPLX Decider v1.3 (free)",
+   "vendorKey": "perplexity",
+   "vendor": "Perplexity",
+   "vendorZh": "美国 · Perplexity",
+   "region": "us",
+   "mono": "PX",
+   "brandBg": "#1F8A95",
+   "brandFg": "#FFFFFF",
+   "req": 485908547,
+   "tok": 2691651674150,
+   "chg": 189.7,
+   "byok": false,
+   "officialTok": 2691651674150
+  },
+  {
+   "slug": "deepseek/deepseek-v4.1-flash-20260910",
+   "baseSlug": "deepseek/deepseek-v4.1-flash-20260910",
+   "name": "DeepSeek V4.1 Flash",
+   "vendorKey": "deepseek",
+   "vendor": "DeepSeek",
+   "vendorZh": "深度求索 · DeepSeek",
+   "region": "cn",
+   "mono": "DS",
+   "brandBg": "#4D6BFE",
+   "brandFg": "#FFFFFF",
+   "req": 382835365,
+   "tok": 9951186738890,
+   "chg": -13.9,
+   "byok": false,
+   "officialTok": 9951186738890
+  },
+  {
+   "slug": "z-ai/glm-5.3-flash-20260826",
+   "baseSlug": "z-ai/glm-5.3-flash-20260826",
+   "name": "GLM 5.3 Flash",
+   "vendorKey": "z-ai",
+   "vendor": "Z.ai",
+   "vendorZh": "智谱 · Z.ai",
+   "region": "cn",
+   "mono": "Z",
+   "brandBg": "#12876B",
+   "brandFg": "#FFFFFF",
+   "req": 274776162,
+   "tok": 6586907711655,
+   "chg": -21.8,
+   "byok": false,
+   "officialTok": 6586907711655
+  },
+  {
+   "slug": "anthropic/claude-haiku-5.5-20261007",
+   "baseSlug": "anthropic/claude-haiku-5.5-20261007",
+   "name": "Claude Haiku 5.5",
+   "vendorKey": "anthropic",
+   "vendor": "Anthropic",
+   "vendorZh": "美国 · Anthropic",
+   "region": "us",
+   "mono": "AN",
+   "brandBg": "#D97757",
+   "brandFg": "#1B0F0A",
+   "req": 271066480,
+   "tok": 2835856727846,
+   "chg": -12.6,
+   "byok": false,
+   "officialTok": 2835856727846
+  },
+  {
+   "slug": "tencent/hy4.1-flash-20261224",
+   "baseSlug": "tencent/hy4.1-flash-20261224",
+   "name": "Hy4.1 flash",
+   "vendorKey": "tencent",
+   "vendor": "Tencent",
+   "vendorZh": "腾讯混元 · Tencent",
+   "region": "cn",
+   "mono": "TC",
+   "brandBg": "#2F6BFF",
+   "brandFg": "#FFFFFF",
+   "req": 161730858,
+   "tok": 18199937789071,
+   "chg": null,
+   "byok": true,
+   "officialTok": 18686183275413
+  },
+  {
+   "slug": "qwen/qwen4-35b-a3b-20261203",
+   "baseSlug": "qwen/qwen4-35b-a3b-20261203",
+   "name": "Qwen4 35B-A3B",
+   "vendorKey": "qwen",
+   "vendor": "Qwen",
+   "vendorZh": "阿里云 · Qwen",
+   "region": "cn",
+   "mono": "QW",
+   "brandBg": "#6C5CE7",
+   "brandFg": "#FFFFFF",
+   "req": 135067086,
+   "tok": 2151432662320,
+   "chg": -3.2,
+   "byok": false,
+   "officialTok": 2151432662320
+  },
+  {
+   "slug": "meta/muse-ember-1.1-20261208",
+   "baseSlug": "meta/muse-ember-1.1-20261208",
+   "name": "Muse Ember 1.1",
+   "vendorKey": "meta",
+   "vendor": "Meta",
+   "vendorZh": "美国 · Meta",
+   "region": "us",
+   "mono": "ME",
+   "brandBg": "#1877F2",
+   "brandFg": "#FFFFFF",
+   "req": 115064881,
+   "tok": 6321676721237,
+   "chg": 37.0,
+   "byok": false,
+   "officialTok": 6321676721237
+  },
+  {
+   "slug": "moonshotai/kimi-k3.1-pro-20261023",
+   "baseSlug": "moonshotai/kimi-k3.1-pro-20261023",
+   "name": "Kimi K3.1 Pro",
+   "vendorKey": "moonshotai",
+   "vendor": "Moonshot AI",
+   "vendorZh": "月之暗面 · Moonshot AI",
+   "region": "cn",
+   "mono": "KM",
+   "brandBg": "#8B5CF6",
+   "brandFg": "#FFFFFF",
+   "req": 81822447,
+   "tok": 5670580267856,
+   "chg": 18.0,
+   "byok": false,
+   "officialTok": 5670580267856
+  },
+  {
+   "slug": "mistralai/mistral-5-flash-20261217",
+   "baseSlug": "mistralai/mistral-5-flash-20261217",
+   "name": "Mistral 5 Flash",
+   "vendorKey": "mistralai",
+   "vendor": "Mistral AI",
+   "vendorZh": "法国 · Mistral AI",
+   "region": "eu",
+   "mono": "MI",
+   "brandBg": "#FF7000",
+   "brandFg": "#1B0F0A",
+   "req": 78966895,
+   "tok": 3111094532681,
+   "chg": 126.0,
+   "byok": false,
+   "officialTok": 3111094532681
+  },
+  {
+   "slug": "z-ai/glm-5.3-20260816",
+   "baseSlug": "z-ai/glm-5.3-20260816",
+   "name": "GLM 5.3",
+   "vendorKey": "z-ai",
+   "vendor": "Z.ai",
+   "vendorZh": "智谱 · Z.ai",
+   "region": "cn",
+   "mono": "Z",
+   "brandBg": "#12876B",
+   "brandFg": "#FFFFFF",
+   "req": 61638629,
+   "tok": 2188054598983,
+   "chg": -8.2,
+   "byok": false,
+   "officialTok": 2188054598983
+  },
+  {
+   "slug": "anthropic/claude-opus-5.5-20260921",
+   "baseSlug": "anthropic/claude-opus-5.5-20260921",
+   "name": "Claude Opus 5.5",
+   "vendorKey": "anthropic",
+   "vendor": "Anthropic",
+   "vendorZh": "美国 · Anthropic",
+   "region": "us",
+   "mono": "AN",
+   "brandBg": "#D97757",
+   "brandFg": "#1B0F0A",
+   "req": 46583114,
+   "tok": 4576089039166,
+   "chg": -46.6,
+   "byok": false,
+   "officialTok": 4576089039166
+  },
+  {
+   "slug": "nvidia/nemotron-3.5-super-vl-20261015:free",
+   "baseSlug": "nvidia/nemotron-3.5-super-vl-20261015",
+   "name": "Nemotron 3.5 Super VL (free)",
+   "vendorKey": "nvidia",
+   "vendor": "NVIDIA",
+   "vendorZh": "美国 · NVIDIA",
+   "region": "us",
+   "mono": "NV",
+   "brandBg": "#76B900",
+   "brandFg": "#101408",
+   "req": 45292206,
+   "tok": 3412008359046,
+   "chg": -15.2,
+   "byok": false,
+   "officialTok": 3412008359046
+  },
+  {
+   "slug": "tencent/hy4-flash-20261116",
+   "baseSlug": "tencent/hy4-flash-20261116",
+   "name": "Hy4 flash",
+   "vendorKey": "tencent",
+   "vendor": "Tencent",
+   "vendorZh": "腾讯混元 · Tencent",
+   "region": "cn",
+   "mono": "TC",
+   "brandBg": "#2F6BFF",
+   "brandFg": "#FFFFFF",
+   "req": 40473264,
+   "tok": 2553763545302,
+   "chg": -59.2,
+   "byok": false,
+   "officialTok": 2376817330185
+  },
+  {
+   "slug": "minimax/minimax-m3.1-flash-20261019",
+   "baseSlug": "minimax/minimax-m3.1-flash-20261019",
+   "name": "MiniMax M3.1 Flash",
+   "vendorKey": "minimax",
+   "vendor": "MiniMax",
+   "vendorZh": "中国 · MiniMax",
+   "region": "cn",
+   "mono": "MM",
+   "brandBg": "#E24B4B",
+   "brandFg": "#FFFFFF",
+   "req": 39494325,
+   "tok": 2433557099812,
+   "chg": -21.5,
+   "byok": false,
+   "officialTok": 2433557099812
+  },
+  {
+   "slug": "minimax/minimax-m4-20261203",
+   "baseSlug": "minimax/minimax-m4-20261203",
+   "name": "MiniMax M4",
+   "vendorKey": "minimax",
+   "vendor": "MiniMax",
+   "vendorZh": "中国 · MiniMax",
+   "region": "cn",
+   "mono": "MM",
+   "brandBg": "#E24B4B",
+   "brandFg": "#FFFFFF",
+   "req": 25348957,
+   "tok": 2495289721572,
+   "chg": 51.5,
+   "byok": false,
+   "officialTok": 2495289721572
+  },
+  {
+   "slug": "google/gemini-4-neon-20261118",
+   "baseSlug": "google/gemini-4-neon-20261118",
+   "name": "Gemini 4 Neon",
+   "vendorKey": "google",
+   "vendor": "Google",
+   "vendorZh": "美国 · Google",
+   "region": "us",
+   "mono": "GG",
+   "brandBg": "#4285F4",
+   "brandFg": "#FFFFFF",
+   "req": 23224037,
+   "tok": 2780848150682,
+   "chg": -15.7,
+   "byok": false,
+   "officialTok": 2780848150682
+  }
+ ],
+ "vendors": [
+  {
+   "key": "deepseek",
+   "name": "DeepSeek",
+   "zh": "深度求索",
+   "region": "cn",
+   "share": 40.5,
+   "chg": 2
+  },
+  {
+   "key": "openai",
+   "name": "OpenAI",
+   "zh": "美国",
+   "region": "us",
+   "share": 17.7,
+   "chg": 0
+  },
+  {
+   "key": "google",
+   "name": "Google",
+   "zh": "美国",
+   "region": "us",
+   "share": 12.3,
+   "chg": -3
+  },
+  {
+   "key": "anthropic",
+   "name": "Anthropic",
+   "zh": "美国",
+   "region": "us",
+   "share": 5.7,
+   "chg": -11
+  },
+  {
+   "key": "qwen",
+   "name": "Qwen",
+   "zh": "阿里云",
+   "region": "cn",
+   "share": 5.2,
+   "chg": -13
+  },
+  {
+   "key": "z-ai",
+   "name": "Z.ai",
+   "zh": "智谱",
+   "region": "cn",
+   "share": 4.8,
+   "chg": -18
+  },
+  {
+   "key": "mistralai",
+   "name": "Mistral AI",
+   "zh": "法国",
+   "region": "eu",
+   "share": 3.1,
+   "chg": 40
+  },
+  {
+   "key": "tencent",
+   "name": "Tencent",
+   "zh": "腾讯混元",
+   "region": "cn",
+   "share": 2.1,
+   "chg": null
+  },
+  {
+   "key": "meta",
+   "name": "Meta",
+   "zh": "美国",
+   "region": "us",
+   "share": 1.7,
+   "chg": -53
+  }
+ ],
+ "otherVendor": {
+  "key": "others",
+  "name": "其他厂商",
+  "zh": "长尾 / 未单列",
+  "region": "unlisted",
+  "share": 6.9,
+  "chg": 5,
+  "other": true
+ },
+ "regions": [
+  {
+   "key": "cn",
+   "label": "中国厂商",
+   "share": 52.6,
+   "desc": "DeepSeek · Qwen · Z.ai · Tencent"
+  },
+  {
+   "key": "us",
+   "label": "美国厂商",
+   "share": 37.4,
+   "desc": "OpenAI · Google · Anthropic · Meta"
+  },
+  {
+   "key": "eu",
+   "label": "欧洲厂商",
+   "share": 3.1,
+   "desc": "Mistral AI"
+  },
+  {
+   "key": "unlisted",
+   "label": "未单列厂商",
+   "share": 6.9,
+   "desc": "含未进入榜单前列的其余厂商"
+  }
+ ],
+ "apps": [
+  {
+   "rank": 1,
+   "name": "Hermes Agent",
+   "tok": 13959534814956,
+   "req": 122084924
+  },
+  {
+   "rank": 2,
+   "name": "pi",
+   "tok": 12442130795898,
+   "req": 118447445
+  },
+  {
+   "rank": 3,
+   "name": "Claude Code",
+   "tok": 11432051839014,
+   "req": 75659195
+  },
+  {
+   "rank": 4,
+   "name": "Kilo Code",
+   "tok": 5653432837135,
+   "req": 64211527
+  },
+  {
+   "rank": 5,
+   "name": "Codex",
+   "tok": 4586836695210,
+   "req": 62048324
+  },
+  {
+   "rank": 6,
+   "name": "Strix",
+   "tok": 4149357215062,
+   "req": 33391575
+  },
+  {
+   "rank": 7,
+   "name": "DeepSeek Harness",
+   "tok": 3209411764040,
+   "req": 17005438
+  },
+  {
+   "rank": 8,
+   "name": "omp",
+   "tok": 2264174230893,
+   "req": 22631783
+  },
+  {
+   "rank": 9,
+   "name": "OpenClaw",
+   "tok": 1741441910202,
+   "req": 18300454
+  },
+  {
+   "rank": 10,
+   "name": "OpenHands",
+   "tok": 1125965311095,
+   "req": 8954832
+  }
+ ],
+ "appsWindow": {
+  "start": "2026-12-22",
+  "end": "2026-12-28"
+ },
+ "refresh": {
+  "durationMs": 6405,
+  "engine": "refresh.py v1"
+ },
+ "summary": {
+  "dataDate": "2026-12-28",
+  "topModel": "DeepSeek V4.1 Flash 1214",
+  "topModelReq": 1571890479,
+  "topVendor": "DeepSeek",
+  "topVendorShare": 40.5
+ }
+}

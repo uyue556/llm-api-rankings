@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球大模型 API 调用量排行榜 · 2026 第 52 周 | API Ledger</title>
+<meta name="description" content="基于 OpenRouter 公开路由数据：2026 年第 52 周全球大模型 API 调用量与 Token 处理量排行榜，含厂商份额、模型榜、双维对照与涨跌观察。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F1542B'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-size='38' font-weight='900' text-anchor='middle' fill='%2312130E'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --paper:#F1EDE3;
+  --paper-2:#FAF7EF;
+  --paper-3:#E7E1D3;
+  --ink:#15160F;
+  --ink-2:#2A2B22;
+  --muted:#6C675B;
+  --muted-2:#8A8477;
+  --line:#D4CDBD;
+  --line-2:#BEB6A5;
+  --accent:#F1542B;
+  --accent-deep:#C93E17;
+  --accent-light:#FF8A63;
+  --accent-soft:#FBE4D9;
+  --teal:#0E7563;
+  --teal-soft:#DCEBE5;
+  --teal-bright:#63C9B1;
+  --gold:#D9A21B;
+  --blue:#3F5BD9;
+  --dark:#12130E;
+  --dark-2:#1A1B15;
+  --dark-line:rgba(244,239,228,.13);
+  --cream:#F4EFE3;
+  --cream-2:#D9D2C2;
+  --cream-muted:#A6A090;
+  --cream-dim:#7E786B;
+  --font-display:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --font-sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-mono:"JetBrains Mono","Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --font-num:"Bahnschrift","DIN Alternate","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wrap:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-sans);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.038;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,svg{display:block}
+h1,h2,h3,h4,p{margin-top:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.section-dark :focus-visible{outline-color:#FFB49D}
+.wrap{width:min(var(--wrap),calc(100% - 64px));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono)}
+
+/* ============ TOPBAR ============ */
+.topbar{background:var(--ink);color:var(--cream);font-size:12px}
+.topbar-inner{height:46px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--accent);color:var(--ink);font:800 16px/1 var(--font-num);border-radius:3px}
+.brand-en{font:700 12.5px/1 var(--font-mono);letter-spacing:.16em}
+.brand-cn{font-size:11.5px;color:var(--cream-muted);padding-left:11px;border-left:1px solid rgba(244,239,228,.25);letter-spacing:.08em}
+.topbar-mid{font:500 10.5px/1 var(--font-mono);letter-spacing:.16em;color:#8F897B;text-transform:uppercase;white-space:nowrap}
+.topbar-right{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--font-mono);color:var(--cream-2);letter-spacing:.04em;white-space:nowrap}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(241,84,43,.6);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(241,84,43,.55)}70%{box-shadow:0 0 0 7px rgba(241,84,43,0)}100%{box-shadow:0 0 0 0 rgba(241,84,43,0)}}
+
+/* ============ TOC ============ */
+.toc{position:sticky;top:0;z-index:800;background:rgba(241,237,227,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toc-inner{height:50px;display:flex;align-items:center;gap:28px;position:relative}
+.toc-label{font:600 10.5px/1 var(--font-mono);letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase;white-space:nowrap}
+.toc-links{display:flex;align-items:center;gap:4px;flex:1;min-width:0}
+.toc-link{position:relative;padding:8px 12px;font-size:13px;color:var(--muted);white-space:nowrap;transition:color .2s}
+.toc-link:hover{color:var(--ink)}
+.toc-link.active{color:var(--ink);font-weight:700}
+.toc-link.active::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--accent)}
+.toc-right{font:500 10.5px/1 var(--font-mono);letter-spacing:.06em;color:var(--muted-2);white-space:nowrap}
+.toc-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:2}
+section[id]{scroll-margin-top:84px}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:46px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(390px,.87fr);gap:52px;align-items:center;min-height:588px}
+.hero-left{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 11px/1 var(--font-mono);letter-spacing:.16em;color:var(--ink);text-transform:uppercase;margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--accent)}
+.hero h1{
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(56px,7.2vw,108px);line-height:1.0;letter-spacing:-.045em;
+  margin:0 0 28px;color:var(--ink);
+}
+.hero h1 .api{
+  font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;
+  color:var(--accent);letter-spacing:-.055em;padding-right:.06em;
+}
+.h1-row{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
+.h1-tag{
+  font-family:var(--font-mono);font-size:10px;font-weight:500;line-height:1.65;letter-spacing:.08em;
+  color:var(--muted);text-transform:uppercase;padding:0 0 7px 16px;border-left:1px solid var(--line-2);
+  margin-bottom:9px;white-space:nowrap;
+}
+.h1-tag b{color:var(--accent-deep);font-weight:700}
+.hero-dek{max-width:548px;font-size:16.5px;line-height:1.88;color:var(--ink-2);margin:0 0 28px}
+.hero-dek strong{font-weight:700;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:1px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 0;font-size:11px;font-family:var(--font-mono);color:var(--muted);letter-spacing:.03em}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px;padding:0 14px;border-left:1px solid var(--line-2);line-height:1.2}
+.hero-meta span:first-child{padding-left:0;border-left:0}
+.hero-meta b{color:var(--ink);font-weight:600}
+
+/* champion card */
+.hero-right{position:relative;z-index:2;padding-right:10px}
+.champion{
+  position:relative;background:var(--ink);color:var(--cream);border-radius:6px;
+  padding:30px 30px 24px;box-shadow:16px 16px 0 var(--accent);
+}
+.champ-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:600 10.5px/1 var(--font-mono);letter-spacing:.12em;color:var(--cream-2);text-transform:uppercase;margin-bottom:24px;padding-right:54px}
+.champ-no{background:var(--accent);color:var(--ink);padding:5px 8px 4px;border-radius:2px;font-weight:800;letter-spacing:.08em}
+.champ-en{margin-left:auto;color:var(--cream-dim);font-size:9.5px}
+.champ-name{font-family:var(--font-display);font-size:clamp(25px,2.3vw,32px);font-weight:900;line-height:1.22;letter-spacing:-.02em;color:#FFFDF7;margin:0 0 5px}
+.champ-sub{font-size:11.5px;color:var(--cream-muted);font-family:var(--font-mono);letter-spacing:.03em;margin-bottom:20px}
+.champ-big{display:flex;align-items:flex-end;gap:10px;line-height:1;margin-bottom:8px}
+.champ-big .num{font-size:clamp(76px,7.4vw,108px);font-weight:650;letter-spacing:-.045em;color:#FFFDF7;line-height:.86}
+.champ-big .unit{font-family:var(--font-display);font-size:25px;font-weight:700;color:var(--accent-light);padding-bottom:9px;white-space:nowrap}
+.champ-cap{font:500 10.5px/1 var(--font-mono);letter-spacing:.09em;color:var(--cream-dim);text-transform:uppercase;margin-bottom:22px}
+.champ-metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(244,239,228,.16);border-bottom:1px solid rgba(244,239,228,.16);margin-bottom:20px}
+.champ-metric{padding:14px 12px 13px;border-left:1px solid rgba(244,239,228,.13)}
+.champ-metric:first-child{padding-left:0;border-left:0}
+.champ-metric .v{font-family:var(--font-num);font-size:21px;font-weight:600;line-height:1;color:#FFFDF7;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.champ-metric .v.up{color:var(--accent-light)}
+.champ-metric .k{font-size:10px;color:var(--cream-dim);margin-top:7px;letter-spacing:.03em;white-space:nowrap}
+.champ-bars-head{display:flex;justify-content:space-between;align-items:center;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;color:var(--cream-dim);text-transform:uppercase;margin-bottom:10px}
+.champ-bars-head b{color:var(--cream-2);font-weight:500}
+.champ-bars{display:flex;align-items:flex-end;gap:5px;height:56px}
+.cbar{flex:1;min-width:0;height:0;border-radius:2px 2px 0 0;background:rgba(244,239,228,.24);animation:barGrow 1s var(--ease) forwards;animation-delay:var(--d,0ms)}
+.cbar.first{background:var(--accent)}
+.cbar:nth-child(2),.cbar:nth-child(3){background:rgba(244,239,228,.62)}
+@keyframes barGrow{to{height:var(--h)}}
+.seal{position:absolute;top:-32px;right:-20px;width:106px;height:106px;z-index:3;filter:drop-shadow(3px 4px 0 rgba(21,22,15,.9))}
+.seal svg{width:100%;height:100%;overflow:visible}
+.seal-ring{animation:spin 24s linear infinite;transform-origin:53px 53px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* hero entrance */
+.hero-left>*{animation:fadeUp .8s var(--ease) both}
+.hero-left>*:nth-child(1){animation-delay:.05s}
+.hero-left>*:nth-child(2){animation-delay:.12s}
+.hero-left>*:nth-child(3){animation-delay:.2s}
+.hero-left>*:nth-child(4){animation-delay:.28s}
+.champion{animation:fadeUp .9s .2s var(--ease) both}
+.seal{animation:sealIn .8s .55s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes sealIn{from{opacity:0;transform:scale(.6) rotate(-40deg)}to{opacity:1;transform:none}}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:42px}
+.stat{padding:24px 26px 25px;border-left:1px solid var(--line-2);min-width:0}
+.stat:first-child{padding-left:0;border-left:0}
+.stat:last-child{padding-right:0}
+.stat-label{display:flex;align-items:center;gap:8px;font:600 10px/1 var(--font-mono);letter-spacing:.13em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
+.stat-label i{width:6px;height:6px;background:var(--accent);display:inline-block;border-radius:1px;font-style:normal}
+.stat-num{display:flex;align-items:baseline;gap:7px;font-family:var(--font-num);font-weight:650;font-size:clamp(38px,4.2vw,58px);line-height:.9;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:13px;white-space:nowrap}
+.stat-num small{font-family:var(--font-sans);font-weight:700;font-size:15px;letter-spacing:0;color:var(--ink-2)}
+.stat:nth-child(1) .stat-num,.stat:nth-child(3) .stat-num{color:var(--accent-deep)}
+.stat-desc{font-size:12px;line-height:1.68;color:var(--muted);margin:0;max-width:280px}
+.stat-desc b{color:var(--ink-2);font-weight:600}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--ink);color:var(--cream);border-top:1px solid var(--ink);overflow:hidden;position:relative}
+.ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+.ticker::before{left:0;background:linear-gradient(90deg,var(--ink),transparent)}
+.ticker::after{right:0;background:linear-gradient(-90deg,var(--ink),transparent)}
+.ticker-track{display:flex;width:max-content;animation:ticker 52s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;flex-shrink:0}
+.tk{display:inline-flex;align-items:center;gap:9px;padding:13px 0 13px 26px;font:500 11px/1 var(--font-mono);letter-spacing:.08em;white-space:nowrap;color:var(--cream-2)}
+.tk b{color:#FFFDF7;font-weight:700;letter-spacing:.1em}
+.tk .up{color:var(--accent-light)}
+.tk .down{color:var(--teal-bright)}
+.tk .flat{color:var(--cream-dim)}
+.tk-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);margin-left:14px;flex:none}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+.section{padding:92px 0 96px;position:relative}
+.section-head{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:46px}
+.sec-no{font-family:var(--font-num);font-weight:600;font-size:64px;line-height:.82;letter-spacing:-.05em;color:var(--accent);padding-top:2px}
+.overline{display:flex;align-items:center;gap:10px;font:600 10.5px/1 var(--font-mono);letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+.overline::before{content:"";width:24px;height:1px;background:currentColor;opacity:.7}
+.section h2{font-family:var(--font-display);font-weight:900;font-size:clamp(31px,3.9vw,52px);line-height:1.18;letter-spacing:-.035em;color:var(--ink);margin:0 0 14px;max-width:1000px}
+.deck{font-size:14.5px;line-height:1.85;color:var(--muted);max-width:820px;margin:0}
+.deck b{color:var(--ink);font-weight:600}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .75s ease,transform .75s var(--ease)}
+.reveal.in-view{opacity:1;transform:none}
+
+/* ============ VENDORS ============ */
+.vendors{background:var(--paper)}
+.vendor-layout{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(310px,.74fr);gap:48px;align-items:start}
+.vendors-legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.vl-left{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.vl-left b{font:600 10px/1 var(--font-mono);letter-spacing:.12em;color:var(--muted-2);text-transform:uppercase;margin-right:2px}
+.lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lg i{width:11px;height:11px;display:inline-block;border-radius:2px;flex:none}
+.i-cn{background:var(--accent)}
+.i-us{background:var(--ink)}
+.i-eu{background:var(--teal)}
+.i-other{background:repeating-linear-gradient(135deg,#A9A191 0 2px,#E4DED1 2px 5px)}
+.vl-right{font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase}
+.v-head,.v-row{display:grid;grid-template-columns:34px 166px minmax(0,1fr) 76px 62px;gap:14px;align-items:center}
+.v-head{padding:0 0 9px;font:600 9.5px/1 var(--font-mono);letter-spacing:.1em;color:var(--muted-2);text-transform:uppercase}
+.v-head .r{text-align:right}
+.v-row{padding:14px 0;border-bottom:1px solid var(--line);transition:background .2s}
+.v-row:hover{background:rgba(21,22,15,.028)}
+.v-rank{font-family:var(--font-num);font-size:13px;font-weight:600;color:var(--muted-2);letter-spacing:.02em}
+.v-id{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v-name{font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+.v-sub{font:500 10px/1.3 var(--font-mono);color:var(--muted-2);letter-spacing:.02em;white-space:nowrap}
+.v-bar{position:relative;height:20px;display:flex;align-items:center}
+.v-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:11px;transform:translateY(-50%);background:rgba(21,22,15,.065);border-radius:1px}
+.v-fill{position:relative;height:11px;width:0;border-radius:1px;transition:width 1.15s var(--ease);transition-delay:var(--d,0ms)}
+.in-view .v-fill{width:var(--w)}
+.v-row.cn .v-fill{background:linear-gradient(90deg,#F46A43,var(--accent))}
+.v-row.us .v-fill{background:var(--ink)}
+.v-row.eu .v-fill{background:var(--teal)}
+.v-row.other .v-fill{background:repeating-linear-gradient(135deg,#9E9686 0 3px,#DAD3C5 3px 6px)}
+.v-row.other .v-name{color:var(--muted)}
+.v-row.other{border-bottom:0}
+.v-val{text-align:right;font-family:var(--font-num);font-weight:650;font-size:26px;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-val small{font-size:13px;font-weight:600;color:var(--muted);margin-left:1px;letter-spacing:0}
+.v-chg{text-align:right;font:600 11.5px/1 var(--font-mono);letter-spacing:.01em;white-space:nowrap}
+.v-chg.up{color:var(--accent-deep)}
+.v-chg.down{color:var(--teal)}
+.v-chg.flat,.v-chg.na{color:var(--muted-2);font-weight:500}
+.vendor-side{display:flex;flex-direction:column;gap:18px;padding-top:29px}
+.region-card{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;padding:24px 24px 22px;box-shadow:6px 6px 0 rgba(21,22,15,.1)}
+.card-kicker{font:600 9.5px/1 var(--font-mono);letter-spacing:.15em;color:var(--accent-deep);text-transform:uppercase;margin-bottom:12px}
+.region-card h3{font-family:var(--font-display);font-size:24px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin:0 0 8px}
+.region-desc{font-size:11.5px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+.region-bar{display:flex;height:38px;border-radius:2px;overflow:hidden;margin-bottom:18px;background:var(--paper-3)}
+.region-seg{height:100%;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--font-mono);color:#fff;letter-spacing:.02em;min-width:3px;transition:width 1s var(--ease)}
+.region-seg.cn{background:var(--accent)}
+.region-seg.us{background:var(--ink)}
+.region-seg.eu{background:var(--teal)}
+.region-seg.other{background:repeating-linear-gradient(135deg,#A9A191 0 3px,#E0D9CB 3px 6px)}
+.region-list{display:flex;flex-direction:column}
+.region-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;column-gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.region-row i{width:10px;height:10px;border-radius:2px}
+.region-row .rn{font-size:13px;font-weight:700;line-height:1.3}
+.region-row .rd{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.region-row .rv{font-family:var(--font-num);font-size:21px;font-weight:650;letter-spacing:-.02em}
+.region-row .rv small{font-size:11px;color:var(--muted);margin-left:1px}
+.equation-card{position:relative;background:var(--accent);color:var(--ink);border-radius:4px;padding:22px 24px 23px;overflow:hidden}
+.equation-card::after{content:"“";position:absolute;right:14px;top:-30px;font-family:Georgia,serif;font-size:150px;line-height:1;color:rgba(21,22,15,.12);pointer-events:none}
+.eq-kicker{font:700 9.5px/1 var(--font-mono);letter-spacing:.15em;text-transform:uppercase;margin-bottom:13px;opacity:.8}
+.eq-formula{font-family:var(--font-num);font-weight:650;font-size:28px;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px;position:relative;z-index:1;white-space:nowrap}
+.eq-formula-sub{font:500 10.5px/1.65 var(--font-mono);color:rgba(21,22,15,.86);letter-spacing:.01em;margin:0 0 10px;position:relative;z-index:1}
+.eq-formula span{font-family:var(--font-mono);font-size:12px;font-weight:600;display:inline-block;margin:0 4px}
+.eq-text{font-size:12.5px;line-height:1.7;margin:0;position:relative;z-index:1;font-weight:500}
+.eq-text b{font-weight:800;border-bottom:1.5px solid var(--ink)}
+.source-note{font-size:11px;line-height:1.75;color:var(--muted-2);margin:26px 0 0}
+
+/* ============ MODELS (DARK) ============ */
+.section-dark{background:var(--dark);color:var(--cream);position:relative;overflow:hidden}
+.section-dark::before{
+  content:"";position:absolute;right:-80px;top:-70px;width:560px;height:420px;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(244,239,228,.16) 1px,transparent 1.2px);background-size:20px 20px;
+  -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent);
+}
+.section-dark .wrap{position:relative;z-index:1}
+.section-dark .sec-no{color:var(--accent)}
+.section-dark .overline{color:var(--cream-muted)}
+.section-dark h2{color:#FFFDF7}
+.section-dark .deck{color:var(--cream-muted)}
+.section-dark .deck b{color:#FFFDF7;font-weight:600}
+.models-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;margin-bottom:24px}
+.seg{display:inline-flex;padding:4px;gap:2px;background:rgba(244,239,228,.065);border:1px solid var(--dark-line);border-radius:100px}
+.seg button{
+  appearance:none;border:0;background:transparent;color:#B3AD9E;cursor:pointer;
+  padding:9px 18px 8px;border-radius:100px;font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:.01em;
+  transition:background .25s,color .25s;white-space:nowrap;
+}
+.seg button:hover{color:#FFFDF7}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.metric-def{max-width:460px;font-size:11.5px;line-height:1.68;color:var(--cream-muted);padding-top:6px;text-align:right}
+.metric-def b{color:var(--cream-2);font-weight:600}
+.m-head,.m-row{display:grid;grid-template-columns:44px minmax(0,1.25fr) minmax(120px,.9fr) 136px 122px 84px;column-gap:16px;align-items:center}
+.m-head{padding:0 14px 11px;border-bottom:1px solid rgba(244,239,228,.2);font:600 9.5px/1 var(--font-mono);letter-spacing:.11em;color:var(--cream-dim);text-transform:uppercase}
+.m-head .r{text-align:right}
+.m-row{padding:13px 14px;border-bottom:1px solid var(--dark-line);transition:background .2s}
+.m-row:hover{background:rgba(244,239,228,.04)}
+.m-row.extra{display:none}
+.m-rank{font-family:var(--font-num);font-size:21px;font-weight:600;color:var(--cream-dim);letter-spacing:-.02em;line-height:1}
+.m-row.top .m-rank{color:var(--cream)}
+.m-row.top:first-child .m-rank{color:var(--accent-light)}
+.m-id{display:flex;align-items:center;gap:12px;min-width:0}
+.m-tile{width:38px;height:38px;flex:none;border-radius:8px;display:grid;place-items:center;font:800 10.5px/1 var(--font-mono);letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.m-names{min-width:0}
+.m-name{font-size:14.5px;font-weight:650;color:#FFFDF7;line-height:1.35;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.byok-star{color:var(--accent-light);font-family:var(--font-mono);font-size:12px;font-weight:700;margin-left:2px;vertical-align:super;line-height:0}
+.m-sub{font:500 10px/1.4 var(--font-mono);color:var(--cream-dim);letter-spacing:.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-bar{height:22px;display:flex;align-items:center}
+.m-fill{height:6px;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(244,239,228,.38),rgba(244,239,228,.72));transition:width .85s var(--ease)}
+.m-row.top .m-fill{background:linear-gradient(90deg,#FF7C55,var(--accent));box-shadow:0 0 16px rgba(241,84,43,.25)}
+.m-primary{display:flex;justify-content:flex-end;align-items:baseline;gap:4px;white-space:nowrap}
+.m-primary .num{font-size:23px;font-weight:650;color:#FFFDF7;letter-spacing:-.025em;line-height:1}
+.m-primary .unit{font-family:var(--font-mono);font-size:10px;color:var(--cream-muted);font-weight:500}
+.m-other{display:flex;justify-content:flex-end;align-items:baseline;gap:4px;white-space:nowrap}
+.m-other .num{font-size:13px;font-weight:600;color:var(--cream-2);letter-spacing:-.005em;line-height:1}
+.m-other .unit{font-family:var(--font-mono);font-size:9.5px;color:var(--cream-dim)}
+.m-delta{justify-self:end;display:inline-flex;align-items:center;gap:3px;font:600 11px/1 var(--font-mono);padding:5px 8px 4px;border-radius:100px;white-space:nowrap;letter-spacing:.01em}
+.m-delta.is-up{color:var(--accent-light);background:rgba(241,84,43,.13)}
+.m-delta.is-down{color:var(--teal-bright);background:rgba(99,201,177,.09)}
+.m-delta.is-new{color:var(--ink);background:var(--cream);font-weight:700;letter-spacing:.07em}
+.m-delta.is-flat{color:var(--cream-muted);background:rgba(244,239,228,.07)}
+.models-foot{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:22px}
+.expand-btn{
+  appearance:none;display:inline-flex;align-items:center;gap:9px;cursor:pointer;
+  padding:11px 22px 10px;border:1px solid rgba(244,239,228,.25);border-radius:100px;background:transparent;
+  color:var(--cream);font-size:12.5px;font-weight:600;transition:background .25s,color .25s,border-color .25s;
+}
+.expand-btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.expand-btn svg{width:13px;height:13px;transition:transform .3s var(--ease)}
+.expand-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.section-dark .source-note{color:var(--cream-dim);text-align:left;margin-top:20px;max-width:none}
+.insight-box{
+  display:flex;gap:16px;align-items:flex-start;margin-top:26px;padding:18px 22px 18px 20px;
+  border-left:3px solid var(--accent);background:rgba(241,84,43,.085);border-radius:0 4px 4px 0;
+  font-size:13px;line-height:1.78;color:#D6CFC0;
+}
+.insight-tag{flex:none;margin-top:2px;padding:4px 8px 3px;background:var(--accent);color:var(--ink);font:700 10px/1 var(--font-mono);letter-spacing:.08em;border-radius:2px}
+.insight-box p{margin:0}
+.insight-box b{color:#FFFDF7;font-weight:700}
+.insight-box .num{font-weight:650;color:#FFFDF7;font-size:14px}
+
+/* ============ MATRIX ============ */
+.matrix{background:var(--paper)}
+.matrix-grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(300px,.72fr);gap:30px;align-items:stretch}
+.chart-card{position:relative;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;padding:22px 22px 14px;min-width:0}
+.chart-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.chart-title{font-size:14.5px;font-weight:700;letter-spacing:-.01em;margin:0 0 4px}
+.chart-sub{font:500 10px/1.5 var(--font-mono);color:var(--muted-2);letter-spacing:.03em;margin:0}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:10.5px;color:var(--muted);padding-top:2px}
+.chart-legend .lg i{width:9px;height:9px;border-radius:50%}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-scroll svg{width:100%;height:auto;min-width:640px;margin-top:2px}
+.scroll-hint{display:none;text-align:center;font:500 10px/1 var(--font-mono);letter-spacing:.08em;color:var(--muted-2);padding-top:8px}
+.pt{cursor:pointer;outline:none}
+.pt .dot{transition:stroke .15s,stroke-width .15s}
+.pt .halo{opacity:0;transition:opacity .15s}
+.pt:hover .halo,.pt:focus .halo{opacity:.6}
+.pt:hover .dot,.pt:focus .dot{stroke:var(--ink);stroke-width:2.2px}
+.pt-labels text{font-family:var(--font-sans);font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper-2);stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+.pt-labels text.dim{font-weight:500;fill:var(--muted)}
+.axis-label{font-family:var(--font-mono);font-size:9.5px;fill:var(--muted);letter-spacing:.04em}
+.axis-tick{font-family:var(--font-mono);font-size:9.5px;fill:var(--muted-2);letter-spacing:.02em}
+.iso-label{font-family:var(--font-mono);font-size:9px;fill:var(--muted-2);letter-spacing:.03em}
+.chart-tip{
+  position:fixed;left:0;top:0;z-index:10000;width:244px;pointer-events:none;
+  background:var(--ink);color:var(--cream);padding:14px 15px 12px;border-radius:6px;
+  border:1px solid rgba(244,239,228,.14);box-shadow:0 20px 44px rgba(0,0,0,.3);
+  opacity:0;visibility:hidden;transform:translate(-50%,calc(-100% - 16px));transition:opacity .14s,visibility .14s;
+}
+.chart-tip.show{opacity:1;visibility:visible}
+.chart-tip.below{transform:translate(-50%,20px)}
+.tip-top{display:flex;justify-content:space-between;align-items:center;font:600 9px/1 var(--font-mono);letter-spacing:.12em;color:var(--accent-light);text-transform:uppercase;margin-bottom:8px}
+.tip-top span:last-child{color:var(--cream-dim)}
+.chart-tip h4{font-size:14.5px;font-weight:700;color:#FFFDF7;margin:0 0 2px;line-height:1.3}
+.tip-sub{font:500 10px/1.4 var(--font-mono);color:var(--cream-dim);margin-bottom:10px}
+.tip-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-top:1px solid rgba(244,239,228,.11);font-size:11px}
+.tip-row span:first-child{color:var(--cream-muted)}
+.tip-row span:last-child{font-family:var(--font-num);font-size:13px;font-weight:600;color:#FFFDF7;letter-spacing:.01em;white-space:nowrap}
+.tip-row span.up{color:var(--accent-light)}
+.tip-row span.down{color:var(--teal-bright)}
+.matrix-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.note-card{background:var(--paper-2);border:1px solid var(--line);border-top:2px solid var(--ink);border-radius:2px;padding:17px 19px 16px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.note-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(21,22,15,.07)}
+.note-kicker{display:flex;justify-content:space-between;gap:10px;font:600 9px/1 var(--font-mono);letter-spacing:.13em;color:var(--accent-deep);text-transform:uppercase;margin-bottom:11px}
+.note-kicker span:last-child{color:var(--muted-2)}
+.note-metric{display:flex;align-items:baseline;gap:7px;margin-bottom:7px}
+.note-metric .num{font-size:36px;font-weight:650;line-height:.95;letter-spacing:-.03em;color:var(--ink)}
+.note-metric .u{font:500 10px/1 var(--font-mono);color:var(--muted-2);letter-spacing:.02em}
+.note-title{font-size:13.5px;font-weight:700;margin:0 0 5px;line-height:1.35}
+.note-text{font-size:12px;line-height:1.72;color:var(--muted);margin:0}
+.note-text b{color:var(--ink);font-weight:600}
+.strength-card{flex:1;display:flex;flex-direction:column}
+.strength-list{margin-top:13px;display:flex;flex-direction:column;gap:10px}
+.strength-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:6px;row-gap:5px;align-items:baseline}
+.strength-row .sr-i{font:600 10px/1 var(--font-mono);color:var(--muted-2)}
+.strength-row .sr-n{font-size:12px;font-weight:600;line-height:1.2;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strength-row .sr-v{font-family:var(--font-num);font-size:13px;font-weight:650;color:var(--ink);line-height:1.1;white-space:nowrap}
+.strength-bar{grid-column:2 / 4;height:4px;background:var(--paper-3);border-radius:99px;overflow:hidden}
+.strength-fill{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width 1s var(--ease) .2s}
+.in-view .strength-fill{width:var(--w)}
+
+/* ============ SIGNALS / MOVERS ============ */
+.signals{background:var(--paper);padding-top:8px}
+.movers-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mover-card{border-radius:5px;padding:24px 26px 20px;border:1px solid rgba(21,22,15,.1);position:relative;overflow:hidden}
+.mover-card.up{background:var(--accent-soft);border-top:3px solid var(--accent)}
+.mover-card.down{background:var(--teal-soft);border-top:3px solid var(--teal)}
+.mover-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.mover-title{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:900;font-size:26px;letter-spacing:-.025em;line-height:1.1}
+.mover-title .arrow{font-family:var(--font-num);font-size:22px;line-height:1}
+.up .mover-title .arrow{color:var(--accent-deep)}
+.down .mover-title .arrow{color:var(--teal)}
+.mover-en{font-family:var(--font-mono);font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding-bottom:3px}
+.mover-head-note{font:500 10px/1.4 var(--font-mono);color:var(--muted);letter-spacing:.02em;text-align:right}
+.mover-rows{display:flex;flex-direction:column}
+.mover-row{display:grid;grid-template-columns:26px minmax(0,1fr) auto 74px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(21,22,15,.13)}
+.mover-idx{font-family:var(--font-num);font-size:12px;font-weight:600;color:var(--muted-2)}
+.mover-name{font-size:13.5px;font-weight:700;line-height:1.3;letter-spacing:-.005em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mover-vendor{font:500 9.5px/1.4 var(--font-mono);color:var(--muted);letter-spacing:.02em;margin-top:1px}
+.mover-tok{font-family:var(--font-num);font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:-.005em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mover-chg{text-align:right;font-family:var(--font-num);font-size:17px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up .mover-chg{color:var(--accent-deep)}
+.down .mover-chg{color:var(--teal)}
+.mover-chg.new{font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.09em;background:var(--ink);color:var(--cream);padding:4px 7px 3px;border-radius:2px;justify-self:end}
+.editor-note{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:17px 20px;background:rgba(21,22,15,.045);border-left:3px solid var(--ink);font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.editor-note .insight-tag{background:var(--ink);color:var(--cream)}
+.editor-note p{margin:0}
+.editor-note b{font-weight:700}
+
+/* apps panel */
+.apps-panel{margin-top:46px;background:var(--ink);color:var(--cream);border-radius:6px;padding:36px 38px 34px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;position:relative;overflow:hidden}
+.apps-panel::before{content:"";position:absolute;left:-140px;bottom:-180px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(244,239,228,.08);pointer-events:none}
+.apps-copy{position:relative;z-index:1}
+.apps-panel .overline{color:var(--cream-muted);margin-bottom:16px}
+.apps-panel h3{font-family:var(--font-display);font-size:clamp(28px,3vw,40px);font-weight:900;line-height:1.2;letter-spacing:-.03em;color:#FFFDF7;margin:0 0 14px}
+.apps-panel p{font-size:13px;line-height:1.85;color:var(--cream-muted);margin:0 0 22px;max-width:390px}
+.apps-panel p b{color:#FFFDF7;font-weight:600}
+.apps-big{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.apps-big .num{font-size:clamp(48px,5vw,68px);font-weight:650;line-height:.9;letter-spacing:-.04em;color:var(--accent-light)}
+.apps-big span{font-family:var(--font-display);font-size:17px;color:var(--cream-2);font-weight:700}
+.apps-big-cap{font:500 10px/1.5 var(--font-mono);color:var(--cream-dim);letter-spacing:.07em;text-transform:uppercase}
+.apps-list{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;position:relative;z-index:1;align-content:start}
+.app-col{display:flex;flex-direction:column}
+.app-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:8px;row-gap:6px;align-items:baseline;padding:9px 0 8px;border-bottom:1px solid rgba(244,239,228,.1)}
+.app-rank{font-family:var(--font-num);font-size:11px;font-weight:600;color:var(--cream-dim)}
+.app-name{font-size:13px;font-weight:600;color:#FFFDF7;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-val{font-family:var(--font-num);font-size:13.5px;font-weight:650;color:var(--cream-2);letter-spacing:.01em;white-space:nowrap}
+.app-track{grid-column:2 / 4;height:3px;background:rgba(244,239,228,.09);border-radius:99px;overflow:hidden}
+.app-fill{display:block;height:100%;width:0;border-radius:99px;background:rgba(244,239,228,.45);transition:width 1.05s var(--ease);transition-delay:var(--d,0ms)}
+.app-row.hot .app-fill{background:var(--accent)}
+.app-row.hot .app-rank{color:var(--accent-light)}
+.in-view .app-fill{width:var(--w)}
+.apps-foot{grid-column:1 / -1;font:500 10px/1.6 var(--font-mono);color:var(--cream-dim);letter-spacing:.02em;margin-top:16px;padding-top:12px;border-top:1px solid rgba(244,239,228,.1)}
+
+/* ============ METHOD ============ */
+.method{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-bottom:84px}
+.method-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:start}
+.method-copy p{font-size:13.5px;line-height:1.9;color:var(--muted);margin:0 0 14px;max-width:560px}
+.method-copy p.method-lede{font-family:var(--font-display);font-size:clamp(24px,2.35vw,32px);font-weight:900;line-height:1.42;letter-spacing:-.025em;margin:0 0 20px;color:var(--ink);max-width:none}
+.method-copy p.method-lede em{font-style:normal;color:var(--accent-deep);border-bottom:3px solid var(--accent);padding-bottom:2px}
+.method-copy b{color:var(--ink-2);font-weight:600}
+.method-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.method-tag{font:500 10px/1 var(--font-mono);letter-spacing:.05em;color:var(--ink-2);padding:7px 10px 6px;border:1px solid var(--line-2);border-radius:100px;background:var(--paper)}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1.5px solid var(--ink);border-left:1px solid var(--line)}
+.def{padding:20px 20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-2)}
+.def-no{font:600 10px/1 var(--font-mono);letter-spacing:.1em;color:var(--accent-deep);margin-bottom:12px}
+.def h4{font-size:14.5px;font-weight:700;line-height:1.35;margin:0 0 8px;letter-spacing:-.005em}
+.def h4 span{font:500 9.5px/1 var(--font-mono);color:var(--muted-2);letter-spacing:.06em;text-transform:uppercase;margin-left:6px;white-space:nowrap}
+.def p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}
+.source-strip{margin-top:40px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--ink);background:var(--paper);display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.source-links{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.source-links .label{font:600 9.5px/1 var(--font-mono);letter-spacing:.13em;color:var(--muted-2);text-transform:uppercase;margin-right:4px}
+.src-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line-2);padding:4px 0;transition:border-color .2s,color .2s}
+.src-link:hover{color:var(--accent-deep);border-color:var(--accent)}
+.src-link span{font-family:var(--font-mono);font-size:11px}
+.citation{flex:1 1 420px;font:500 10.5px/1.7 var(--font-mono);color:var(--muted);letter-spacing:.01em;text-align:right}
+.citation b{color:var(--ink-2);font-weight:600}
+
+/* ============ FOOTER ============ */
+.footer{background:var(--dark);color:var(--cream);padding:56px 0 26px;border-top:4px solid var(--accent);position:relative;overflow:hidden}
+.footer-top{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-bottom:34px;border-bottom:1px solid var(--dark-line)}
+.footer-logo{font-family:var(--font-num);font-weight:700;font-size:clamp(58px,9vw,138px);line-height:.8;letter-spacing:-.05em;color:#FFFDF7;white-space:nowrap}
+.footer-logo span{color:var(--accent)}
+.footer-side{max-width:310px;padding-bottom:6px}
+.footer-cn{font-family:var(--font-display);font-size:21px;font-weight:900;letter-spacing:-.01em;margin-bottom:8px;color:#FFFDF7}
+.footer-side p{font-size:11.5px;line-height:1.8;color:var(--cream-muted);margin:0 0 14px}
+.to-top{display:inline-flex;align-items:center;gap:8px;font:600 10px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cream);padding-bottom:5px;border-bottom:1px solid rgba(244,239,228,.35);transition:color .2s,border-color .2s}
+.to-top:hover{color:var(--accent-light);border-color:var(--accent-light)}
+.footer-bottom{display:flex;justify-content:space-between;gap:14px 32px;flex-wrap:wrap;padding-top:20px;font:500 10px/1.7 var(--font-mono);color:var(--cream-dim);letter-spacing:.02em}
+.footer-bottom b{color:var(--cream-muted);font-weight:500}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1180px){
+  .hero-grid{gap:38px;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr)}
+  .h1-tag{display:none}
+  .vendor-layout{gap:30px;grid-template-columns:minmax(0,1.45fr) minmax(300px,.78fr)}
+  .m-head,.m-row{grid-template-columns:40px minmax(0,1.2fr) minmax(96px,.72fr) 132px 84px;column-gap:13px}
+  .m-other{display:none}
+  .m-name{font-size:14px}
+  .matrix-grid{gap:22px;grid-template-columns:minmax(0,1.45fr) minmax(292px,.75fr)}
+  .apps-panel{gap:32px;padding:32px 30px}
+}
+@media (max-width:980px){
+  .wrap{width:min(var(--wrap),calc(100% - 40px))}
+  .topbar-mid{display:none}
+  .toc-right{display:none}
+  .toc-label{display:none}
+  .toc-links{overflow-x:auto;scrollbar-width:none}
+  .toc-links::-webkit-scrollbar{display:none}
+  .hero{padding-top:42px}
+  .hero-grid{grid-template-columns:1fr;gap:46px;min-height:0}
+  .hero-right{max-width:560px;padding-right:12px}
+  .hero h1{font-size:clamp(56px,11vw,96px)}
+  .h1-tag{display:inline-block}
+  .stats{grid-template-columns:1fr 1fr;margin-top:44px}
+  .stat{padding:22px 24px 24px;border-left:1px solid var(--line-2);border-top:1px solid var(--line)}
+  .stat:nth-child(1),.stat:nth-child(2){border-top:0}
+  .stat:nth-child(1),.stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(2),.stat:nth-child(4){padding-right:0}
+  .section{padding:76px 0 80px}
+  .vendor-layout,.matrix-grid,.method-grid{grid-template-columns:1fr;gap:34px}
+  .vendor-side{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding-top:4px}
+  .matrix-side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .strength-card{grid-column:1 / -1}
+  .movers-grid{grid-template-columns:1fr}
+  .apps-panel{grid-template-columns:1fr;gap:28px}
+  .apps-panel p{max-width:560px}
+  .footer-top{align-items:flex-start;flex-direction:column;gap:24px}
+  .footer-logo{font-size:clamp(56px,14vw,108px)}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .brand-cn{display:none}
+  .topbar-right{font-size:10px}
+  .toc-inner{gap:0}
+  .toc-links{gap:0}
+  .toc-link{padding:8px 9px;font-size:12.5px}
+  .hero h1{font-size:clamp(48px,13.4vw,78px);letter-spacing:-.05em}
+  .hero-dek{font-size:15px}
+  .hero-meta{font-size:10px;gap:8px 0}
+  .hero-meta span{padding:0 9px}
+  .hero-meta span:first-child{padding-left:0}
+  .champion{padding:24px 20px 20px;box-shadow:9px 9px 0 var(--accent)}
+  .seal{width:84px;height:84px;top:-26px;right:-8px;filter:drop-shadow(2px 3px 0 rgba(21,22,15,.9))}
+  .champ-big .num{font-size:84px}
+  .champ-metric .v{font-size:18px}
+  .stats{margin-top:36px}
+  .stat{padding:18px 14px 20px}
+  .stat:nth-child(1),.stat:nth-child(3){padding-left:0}
+  .stat:nth-child(2),.stat:nth-child(4){padding-right:0}
+  .stat-num{font-size:clamp(34px,9vw,46px)}
+  .stat-desc{font-size:11px}
+  .section{padding:64px 0 68px}
+  .section-head{grid-template-columns:1fr;gap:10px;margin-bottom:32px}
+  .sec-no{font-size:44px;line-height:1}
+  .section h2{font-size:clamp(29px,7.6vw,40px)}
+  .deck{font-size:13.5px}
+  /* vendors */
+  .v-head{display:none}
+  .v-row{grid-template-columns:26px minmax(0,1fr) 64px 52px;gap:8px 10px;padding:13px 0}
+  .v-id{grid-column:2}
+  .v-bar{grid-column:2 / 5;grid-row:2;height:12px}
+  .v-val{grid-column:3;grid-row:1;font-size:22px}
+  .v-chg{grid-column:4;grid-row:1}
+  .v-rank{grid-column:1;grid-row:1}
+  .vendor-side{grid-template-columns:1fr}
+  /* models */
+  .models-toolbar{flex-direction:column;align-items:stretch;gap:12px}
+  .seg{width:100%;justify-content:space-between}
+  .seg button{flex:1;padding:10px 6px 9px;font-size:12px}
+  .metric-def{text-align:left;padding-top:0;max-width:none}
+  .m-head{display:none}
+  .m-row{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"rank model primary" "rank model delta";column-gap:11px;row-gap:3px;padding:15px 2px;align-items:start}
+  .m-rank{grid-area:rank;margin-top:7px;font-size:18px}
+  .m-model{grid-area:model}
+  .m-bar,.m-other{display:none}
+  .m-primary{grid-area:primary;align-self:start;padding-top:4px}
+  .m-primary .num{font-size:20px}
+  .m-primary .unit{display:inline;font-size:9px;margin-left:2px}
+  .m-delta{grid-area:delta;justify-self:end;margin-top:1px}
+  .m-tile{width:34px;height:34px;border-radius:7px;font-size:9.5px}
+  .m-name{font-size:13.5px;white-space:normal;line-height:1.3}
+  .m-sub{white-space:normal}
+  .insight-box{flex-direction:column;gap:10px;padding:16px 16px 17px}
+  /* matrix */
+  .chart-card{padding:18px 14px 10px}
+  .scroll-hint{display:block}
+  .matrix-side{grid-template-columns:1fr}
+  .strength-card{grid-column:auto}
+  /* apps */
+  .apps-panel{padding:26px 20px 22px;border-radius:5px}
+  .apps-list{grid-template-columns:1fr}
+  .app-col + .app-col{margin-top:0}
+  /* method */
+  .defs{grid-template-columns:1fr}
+  .source-strip{padding:18px}
+  .citation{text-align:left}
+  .footer{padding-top:44px}
+  .footer-bottom{flex-direction:column;gap:8px}
+}
+@media (max-width:400px){
+  .toc-link{padding:8px 6px;font-size:11.5px}
+}
+@media (max-width:480px){
+  .hero h1{font-size:clamp(44px,13.2vw,62px)}
+  .champ-top{margin-bottom:18px}
+  .champ-en{display:none}
+  .champ-big .num{font-size:74px}
+  .champ-metric{padding:12px 8px 11px}
+  .champ-metric .v{font-size:16.5px}
+  .champ-metric .k{font-size:9px}
+  .stat-num{font-size:36px}
+  .stat-num small{font-size:12px}
+  .mover-card{padding:20px 16px 16px}
+  .mover-row{grid-template-columns:20px minmax(0,1fr) auto 62px;gap:7px}
+  .mover-tok{font-size:12px}
+  .mover-chg{font-size:15px}
+  .editor-note{flex-direction:column;gap:10px}
+  .apps-big .num{font-size:52px}
+}
+
+/* ============ MOTION / PRINT ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .reveal{opacity:1;transform:none}
+  .cbar{height:var(--h)}
+  .v-fill{width:var(--w)}
+  .strength-fill,.app-fill{width:var(--w)}
+  .ticker-track{animation:none}
+}
+@media print{
+  .toc,.ticker,.seal,.topbar{display:none!important}
+  body{background:#fff}
+  .section{padding:28px 0;break-inside:avoid}
+}
+
+/* ============ REFRESH / RUNTIME V2 ============ */
+.champ-metric .v.down{color:var(--teal-bright)}
+.champ-metric .v.new{color:var(--cream)}
+.v-row.r-cn .v-fill{background:linear-gradient(90deg,#F46A43,var(--accent))}
+.v-row.r-us .v-fill{background:var(--ink)}
+.v-row.r-eu .v-fill{background:var(--teal)}
+.v-row.r-other .v-fill{background:linear-gradient(90deg,#E8B23A,var(--gold))}
+.v-row.r-unlisted .v-fill{background:repeating-linear-gradient(135deg,#9E9686 0 3px,#DAD3C5 3px 6px)}
+.v-row.r-unlisted .v-name{color:var(--muted)}
+.v-row.unlisted-row{border-bottom:0}
+.i-r-cn,.sw-cn{background:var(--accent)}
+.i-r-us,.sw-us{background:var(--ink)}
+.i-r-eu,.sw-eu{background:var(--teal)}
+.i-r-other,.sw-other{background:var(--gold)}
+.i-r-unlisted,.sw-unlisted{background:repeating-linear-gradient(135deg,#A9A191 0 2px,#E4DED1 2px 5px)}
+.region-seg.r-cn{background:var(--accent)}
+.region-seg.r-us{background:var(--ink)}
+.region-seg.r-eu{background:var(--teal)}
+.region-seg.r-other{background:var(--gold)}
+.region-seg.r-unlisted{background:repeating-linear-gradient(135deg,#A9A191 0 3px,#E0D9CB 3px 6px)}
+.refresh-info{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:16px;font:500 10.5px/1.75 var(--font-mono);color:var(--muted);letter-spacing:.01em}
+.refresh-info b{color:var(--ink-2);font-weight:600}
+.ri-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;margin-right:2px;flex:none}
+.toc-actions{display:flex;align-items:center;gap:14px;flex:none;margin-left:2px}
+.refresh-btn{
+  display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;text-decoration:none;
+  background:var(--accent);color:var(--ink);border:1.5px solid var(--ink);border-radius:100px;
+  padding:8px 12px 7px 10px;font-family:var(--font-sans);font-size:12px;font-weight:700;line-height:1;
+  box-shadow:2.5px 2.5px 0 var(--ink);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s;
+}
+.refresh-btn:hover{transform:translate(-1.5px,-1.5px);box-shadow:4px 4px 0 var(--ink);background:#FF6B44;color:var(--ink)}
+.refresh-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.refresh-ico{width:14px;height:14px;flex:none}
+.refresh-arrow{font-family:var(--font-mono);font-size:10.5px;font-weight:600;margin-left:-1px;opacity:.82}
+@media (max-width:980px){
+  .toc-actions{gap:8px;margin-left:0}
+  .toc-inner{gap:12px}
+}
+@media (max-width:760px){
+  .refresh-btn{padding:7px 9px 6px 8px;font-size:11px;gap:5px;box-shadow:2px 2px 0 var(--ink)}
+  .refresh-ico{width:13px;height:13px}
+  .refresh-arrow{display:none}
+  .refresh-info{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ======= TOPBAR ======= -->
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-en">API LEDGER</span>
+      <span class="brand-cn">算力账本</span>
+    </div>
+    <div class="topbar-mid">Global LLM Traffic · Weekly Observatory</div>
+    <div class="topbar-right"><span class="pulse"></span><span id="topbarDate">数据截至 —</span></div>
+  </div>
+</header>
+
+<!-- ======= TOC ======= -->
+<nav class="toc" aria-label="页面目录">
+  <div class="wrap toc-inner">
+    <span class="toc-label">本期目录</span>
+    <div class="toc-links">
+      <a class="toc-link active" href="#overview" data-target="overview">总览</a>
+      <a class="toc-link" href="#vendors" data-target="vendors">厂商榜</a>
+      <a class="toc-link" href="#models" data-target="models">模型榜</a>
+      <a class="toc-link" href="#matrix" data-target="matrix">双维对照</a>
+      <a class="toc-link" href="#signals" data-target="signals">涨跌与流向</a>
+      <a class="toc-link" href="#method" data-target="method">数据口径</a>
+    </div>
+    <div class="toc-actions">
+      <span class="toc-right" id="tocUpdated" title="页面生成时间">更新于 —</span>
+      <a class="refresh-btn" id="refreshLink" href="__ACTIONS_URL__" target="_blank" rel="noopener noreferrer" title="前往 GitHub Actions 手动触发更新（需要仓库写权限）">
+        <svg class="refresh-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"/><path d="M16.5 3.5v4.2h-4.2"/></svg>
+        <span id="refreshLabel">GitHub 更新</span>
+        <span class="refresh-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <span class="toc-progress" id="tocProgress" aria-hidden="true"></span>
+  </div>
+</nav>
+
+<main>
+<!-- ======= HERO ======= -->
+<section class="hero" id="overview">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="eyebrow" id="heroEyebrow">Weekly LLM API Traffic</div>
+        <h1>
+          全球大模型<br>
+          <span class="api">API</span> 调用量<br>
+          <span class="h1-row">排行榜<span class="h1-tag"><b id="h1Issue">—</b><br>OpenRouter 公开路由样本</span></span>
+        </h1>
+        <p class="hero-dek" id="heroDek"></p>
+        <div class="hero-meta">
+          <span><b>样本</b> OpenRouter 公开路由</span>
+          <span id="heroPeriod"></span>
+          <span><b>指标</b> Requests · Tokens</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <article class="champion" aria-label="本周调用冠军">
+          <div class="champ-top">
+            <span class="champ-no">NO.1</span>
+            <span>本周调用冠军</span>
+            <span class="champ-en">Most Called Model</span>
+          </div>
+          <h2 class="champ-name" id="champName">—</h2>
+          <div class="champ-sub" id="champSub">—</div>
+          <div class="champ-big"><span class="num" id="champReqVal">—</span><span class="unit" id="champReqUnit">亿次</span></div>
+          <div class="champ-cap">周 API 调用请求 / Weekly Requests</div>
+          <div class="champ-metrics">
+            <div class="champ-metric"><div class="v" id="champTok">—</div><div class="k">Token 处理量</div></div>
+            <div class="champ-metric"><div class="v" id="champAvg">—</div><div class="k">Token / 次</div></div>
+            <div class="champ-metric"><div class="v" id="champChg">—</div><div class="k">Token 量环比</div></div>
+          </div>
+          <div class="champ-bars-head"><span>Top 20 <b>周调用量分布</b></span><span>按请求数 · 线性比例</span></div>
+          <div class="champ-bars" id="champBars" aria-hidden="true"></div>
+        </article>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 106 106">
+            <circle cx="53" cy="53" r="51" fill="#F1542B" stroke="#15160F" stroke-width="1.5"/>
+            <g class="seal-ring">
+              <defs><path id="sealPath" d="M 53,53 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/></defs>
+              <text font-family="JetBrains Mono, Consolas, monospace" font-size="8" font-weight="700" letter-spacing="1.25" fill="#15160F">
+                <textPath href="#sealPath" startOffset="0%" id="sealText">OPENROUTER · WEEK 52 · LIVE DATA · </textPath>
+              </text>
+            </g>
+            <text x="53" y="58" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, Arial" font-size="23" font-weight="700" fill="#15160F" letter-spacing="-0.5" id="sealWeek">W52</text>
+            <line x1="35" y1="66" x2="71" y2="66" stroke="#15160F" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" role="list" aria-label="本周关键数据">
+      <div class="stat" role="listitem">
+        <div class="stat-label"><i></i>Top 20 · 周调用请求</div>
+        <div class="stat-num"><span id="stat1Num">—</span><small id="stat1Unit"></small></div>
+        <p class="stat-desc" id="stat1Desc"></p>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-label"><i></i>Top 20 · 周 Token 处理</div>
+        <div class="stat-num"><span id="stat2Num">—</span><small id="stat2Unit"></small></div>
+        <p class="stat-desc" id="stat2Desc"></p>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-label"><i></i>厂商 · 文本请求份额</div>
+        <div class="stat-num"><span id="stat3Num">—</span><small id="stat3Unit"></small></div>
+        <p class="stat-desc" id="stat3Desc"></p>
+      </div>
+      <div class="stat" role="listitem">
+        <div class="stat-label"><i></i>中国厂商 · 上榜模型</div>
+        <div class="stat-num"><span id="stat4Num">—</span><small id="stat4Unit"></small></div>
+        <p class="stat-desc" id="stat4Desc"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TICKER ======= -->
+<div class="ticker" aria-label="厂商文本请求份额速览">
+  <div class="ticker-track" id="tickerTrack" aria-hidden="true"></div>
+</div>
+
+<!-- ======= VENDORS ======= -->
+<section class="section vendors" id="vendors">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-no">01</div>
+      <div>
+        <div class="overline">Vendor Leaderboard · 厂商榜</div>
+        <h2 id="vendorsTitle">—</h2>
+        <p class="deck" id="vendorsDeck"></p>
+      </div>
+    </div>
+
+    <div class="vendor-layout reveal">
+      <div class="vendor-main">
+        <div class="vendors-legend">
+          <div class="vl-left" id="vendorLegend"></div>
+          <div class="vl-right">份额 / 请求量环比</div>
+        </div>
+        <div class="v-head" aria-hidden="true">
+          <span>#</span><span>厂商 / 总部</span><span>文本请求份额</span><span class="r">份额</span><span class="r">环比</span>
+        </div>
+        <div id="vendorRows" role="list" aria-label="厂商文本请求份额排行榜"></div>
+        <p class="source-note" id="vendorSourceNote"></p>
+      </div>
+
+      <aside class="vendor-side" aria-label="请求版图与读榜">
+        <div class="region-card">
+          <div class="card-kicker">Request Map</div>
+          <h3>文本请求的国别版图</h3>
+          <p class="region-desc" id="regionDesc"></p>
+          <div class="region-bar" id="regionBar" role="img" aria-label="地区份额"></div>
+          <div class="region-list" id="regionList"></div>
+        </div>
+
+        <div class="equation-card">
+          <div class="eq-kicker">Reading / 读榜</div>
+          <div class="eq-formula" id="eqFormula">—</div>
+          <div class="eq-formula-sub" id="eqFormulaSub"></div>
+          <p class="eq-text" id="eqText"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MODELS ======= -->
+<section class="section section-dark" id="models">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-no">02</div>
+      <div>
+        <div class="overline">Model Leaderboard · 模型榜</div>
+        <h2 id="modelsTitle">—</h2>
+        <p class="deck">默认按<b>调用请求次数</b>排序，可切换 Token 处理量与单次调用强度。榜单覆盖周 Token 量最高的 20 款模型；同一系列的不同版本，按 OpenRouter 原始口径单列。</p>
+      </div>
+    </div>
+
+    <div class="models-toolbar reveal">
+      <div class="seg" role="group" aria-label="选择排序指标">
+        <button type="button" data-metric="req" aria-pressed="true">调用请求数</button>
+        <button type="button" data-metric="tok" aria-pressed="false">Token 处理量</button>
+        <button type="button" data-metric="avg" aria-pressed="false">单次调用 Token</button>
+      </div>
+      <div class="metric-def" id="metricDef" aria-live="polite"></div>
+    </div>
+
+    <div class="m-head" aria-hidden="true">
+      <span>排名</span><span>模型 · 厂商</span><span>相对规模</span><span class="r" id="colPrimary">调用请求数</span><span class="r m-other" id="colOther">Token 处理量</span><span class="r">环比</span>
+    </div>
+    <div id="modelRows" role="list" aria-label="模型调用量排行榜"></div>
+
+    <div class="models-foot">
+      <button type="button" class="expand-btn" id="expandBtn" aria-expanded="false" aria-controls="modelRows">
+        <span>展开全部 20 款模型</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+      </button>
+    </div>
+
+    <p class="source-note" id="modelSourceNote"></p>
+
+    <div class="insight-box">
+      <span class="insight-tag">合并观察</span>
+      <p id="modelInsightText"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= MATRIX ======= -->
+<section class="section matrix" id="matrix">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-no">03</div>
+      <div>
+        <div class="overline">Traffic Matrix · 双维对照</div>
+        <h2>调用次数多，不等于烧掉的 Token 多</h2>
+        <p class="deck" id="matrixDeck"></p>
+      </div>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="chart-card reveal">
+        <div class="chart-card-head">
+          <div>
+            <h3 class="chart-title">周调用请求数 × 周 Token 处理量</h3>
+            <p class="chart-sub">双对数坐标 · 虚线 = 单次 5 万 Token 等值线 · 悬停或聚焦查看详情</p>
+          </div>
+          <div class="chart-legend" id="chartLegend" aria-label="图例"></div>
+        </div>
+        <div class="chart-scroll" id="chartScroll">
+          <svg id="scatter" viewBox="0 0 760 460" role="img" aria-label="周调用请求数与周 Token 处理量散点图"></svg>
+        </div>
+        <div class="scroll-hint">← 左右滑动查看完整图表 →</div>
+      </div>
+
+      <aside class="matrix-side">
+        <div class="note-card reveal">
+          <div class="note-kicker"><span>高频轻量</span><span>Light &amp; Frequent</span></div>
+          <div class="note-metric"><span class="num" id="lightAvg">—</span><span class="u">Token / 次</span></div>
+          <h4 class="note-title" id="lightTitle">—</h4>
+          <p class="note-text" id="lightText"></p>
+        </div>
+        <div class="note-card reveal">
+          <div class="note-kicker"><span>低频重载</span><span>Heavy &amp; Rare</span></div>
+          <div class="note-metric"><span class="num" id="heavyAvg">—</span><span class="u">Token / 次</span></div>
+          <h4 class="note-title" id="heavyTitle">—</h4>
+          <p class="note-text" id="heavyText"></p>
+        </div>
+        <div class="note-card strength-card reveal">
+          <div class="note-kicker"><span>单次调用强度</span><span>Heavy Hitters</span></div>
+          <div id="strengthList" class="strength-list"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SIGNALS ======= -->
+<section class="section signals" id="signals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-no">04</div>
+      <div>
+        <div class="overline">Signals &amp; Movers · 涨跌与流向</div>
+        <h2>谁在狂飙，谁在退潮</h2>
+        <p class="deck" id="signalsDeck"></p>
+      </div>
+    </div>
+
+    <div class="movers-grid">
+      <div class="mover-card up reveal" aria-label="Token 处理量环比上升榜">
+        <div class="mover-head">
+          <div>
+            <div class="mover-en">Risers · 上升榜</div>
+            <div class="mover-title"><span class="arrow">↑</span>本周加速</div>
+          </div>
+          <div class="mover-head-note">Token 处理量环比<br>较前一周</div>
+        </div>
+        <div class="mover-rows" id="riserRows"></div>
+      </div>
+      <div class="mover-card down reveal" aria-label="Token 处理量环比回落榜">
+        <div class="mover-head">
+          <div>
+            <div class="mover-en">Fallers · 回落榜</div>
+            <div class="mover-title"><span class="arrow">↓</span>本周降温</div>
+          </div>
+          <div class="mover-head-note">Token 处理量环比<br>较前一周</div>
+        </div>
+        <div class="mover-rows" id="fallerRows"></div>
+      </div>
+    </div>
+
+    <div class="editor-note reveal">
+      <span class="insight-tag">观察</span>
+      <p id="editorNote"></p>
+    </div>
+
+    <div class="apps-panel reveal" id="appsPanel" aria-label="近 7 天热门应用 Token 消耗榜">
+      <div class="apps-copy">
+        <div class="overline">Where Tokens Go · 调用流向</div>
+        <h3>这些 Token，<br>最终流向了谁？</h3>
+        <p id="appsCopy"></p>
+        <div class="apps-big"><span class="num" id="appsBig">—</span><span>头部集中度</span></div>
+        <div class="apps-big-cap">Top 3 应用 / Top 10 应用 Token 合计</div>
+      </div>
+      <div class="apps-list">
+        <div class="app-col" id="appCol1"></div>
+        <div class="app-col" id="appCol2"></div>
+        <div class="apps-foot" id="appsFoot"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= METHOD ======= -->
+<section class="section method" id="method">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="sec-no">05</div>
+      <div>
+        <div class="overline">Methodology &amp; Sources · 数据口径</div>
+        <h2>数据口径与边界</h2>
+      </div>
+    </div>
+
+    <div class="method-grid">
+      <div class="method-copy reveal">
+        <p class="method-lede">这是公开路由流量的<em>样本榜</em>，<br>不是全球全量账单。</p>
+        <p>OpenAI、Anthropic、Google 等厂商的直连 API、企业私有部署与未公开流量并不在 OpenRouter 的统计范围内。因此，这份榜单反映的是 <b>OpenRouter 公开路由平台上的调用格局</b>——它是观察全球开发者用模趋势的一扇窗口，但不能等同于全球 API 总调用量。</p>
+        <p>榜上模型的 Token 数由各上游厂商的分词器分别统计，<b>跨厂商的 Token 不宜作精确的等价换算</b>；调用请求数则更接近“调用次数”的本义。两张榜一起看，才能同时读懂“被叫了多少次”与“烧掉了多少算力”。</p>
+        <p>本页支持<b>页面内手动刷新</b>：Token 与应用榜经 OpenRouter 官方 Data API 校验，调用请求数与厂商份额取自公开榜单页；任一关键通道异常时都不会覆盖上一期数据。</p>
+        <div class="method-tags" id="methodTags"></div>
+      </div>
+
+      <div class="defs reveal">
+        <div class="def">
+          <div class="def-no">01 / REQUESTS</div>
+          <h4>调用请求数 <span>Requests</span></h4>
+          <p>统计周期内模型被请求的次数，主榜默认排序依据，也是本文语境下“调用量”的首选指标。</p>
+        </div>
+        <div class="def">
+          <div class="def-no">02 / TOKENS</div>
+          <h4>Token 处理量 <span>Prompt + Completion</span></h4>
+          <p>输入与输出 Token 之和，更接近算力消耗规模。OpenRouter 对持续自带密钥（BYOK）占比过高的模型设有计入上限。</p>
+        </div>
+        <div class="def">
+          <div class="def-no">03 / AVG TOKENS</div>
+          <h4>单次调用 Token <span>Derived</span></h4>
+          <p>Token 处理量 ÷ 调用请求数，本文派生指标，用来衡量单次调用是“轻交互”还是“重负载”。</p>
+        </div>
+        <div class="def">
+          <div class="def-no">04 / SHARE</div>
+          <h4>厂商份额 <span>Text Requests</span></h4>
+          <p>按模型作者汇总的文本请求占比，与按 Token 排名的模型榜口径不同，两者不可直接混用。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="source-strip reveal">
+      <div class="source-links">
+        <span class="label">数据来源</span>
+        <a class="src-link" href="https://openrouter.ai/rankings" target="_blank" rel="noopener noreferrer">OpenRouter Rankings <span>↗</span></a>
+        <a class="src-link" href="https://openrouter.ai/docs/cookbook/administration/data-api" target="_blank" rel="noopener noreferrer">OpenRouter Data API 文档 <span>↗</span></a>
+      </div>
+      <div class="citation" id="citation"></div>
+    </div>
+    <div class="refresh-info reveal" id="refreshInfo"></div>
+  </div>
+</section>
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">API LEDGER<span>.</span></div>
+      <div class="footer-side">
+        <div class="footer-cn">算力账本 · 全球大模型调用观察</div>
+        <p>用可复核的公开数据，记录每一次调用背后的算力流向。只做榜单，不吹不黑。</p>
+        <a class="to-top" href="#overview">回到顶部 <span>↑</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footerMeta">—</span>
+      <span id="footerCite">—</span>
+    </div>
+  </div>
+</footer>
+
+<div class="chart-tip" id="chartTip" role="tooltip" aria-hidden="true"></div>
+<div class="sr-only" id="liveRegion" aria-live="polite"></div>
+
+<script id="snapshotData" type="application/json">__SNAPSHOT_JSON__</script>
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     SNAPSHOT — injected by refresh.py (never edit the generated HTML)
+     ============================================================ */
+  var SNAP;
+  try { SNAP = JSON.parse(document.getElementById("snapshotData").textContent); }
+  catch(e){ document.getElementById("liveRegion").textContent = "快照数据解析失败"; return; }
+
+  var M = Array.isArray(SNAP.models) ? SNAP.models : [];
+  if(!M.length) return;
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+  var $  = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var nf = new Intl.NumberFormat("en-US");
+  var ESC_MAP = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return ESC_MAP[c]; }); }
+  function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
+  function setHTML(id, html){ var el = document.getElementById(id); if(el) el.innerHTML = html; }
+  function pad2(n){ return String(n).padStart(2, "0"); }
+  function round1(n){ return Math.round(n * 10) / 10; }
+  function avgOf(m){ return m.req > 0 ? m.tok / m.req : 0; }
+  function shareOf(part, total){ return total > 0 ? part / total * 100 : 0; }
+  function sum(arr, fn){ return arr.reduce(function(acc, x){ return acc + (fn ? fn(x) : x); }, 0); }
+  function shortDate(iso){ return iso ? iso.slice(5, 7) + "." + iso.slice(8, 10) : "—"; }
+  function dotDate(iso){ return iso ? iso.replace(/-/g, ".") : "—"; }
+  function shortStamp(iso){ return iso ? iso.slice(5, 10) + " " + iso.slice(11, 16) : "—"; }
+  function CN_NUM(n){ var map = ["零","一","两","三","四","五","六","七","八","九","十"]; return (n >= 0 && n <= 10) ? map[n] : String(n); }
+
+  function fmtReq(n){
+    if(n >= 1e8) return {v:(n / 1e8).toFixed(2), u:"亿次"};
+    return {v:nf.format(Math.round(n / 1e4)), u:"万次"};
+  }
+  function fmtReqBig(n){
+    if(n >= 1e8) return {v:(n / 1e8).toFixed(1), u:"亿次"};
+    return fmtReq(n);
+  }
+  function fmtTok(n){ return {v:(n / 1e12).toFixed(2), u:"T"}; }
+  function fmtAvg(n){ return {v:nf.format(Math.round(n)), u:"Token/次"}; }
+  function fmtTokApp(n){
+    if(n >= 1e12) return (n / 1e12).toFixed(2) + "T";
+    return Math.round(n / 1e9) + "B";
+  }
+  function chgClass(c){
+    if(c === null || c === undefined) return "is-new";
+    if(c > 0) return "is-up";
+    if(c < 0) return "is-down";
+    return "is-flat";
+  }
+  function modelDelta(c, withArrow){
+    if(c === null || c === undefined) return "NEW";
+    var sign = (c > 0 && !withArrow) ? "+" : "";
+    var arrow = withArrow ? (c > 0 ? "▲ " : c < 0 ? "▼ " : "") : "";
+    return arrow + sign + c.toFixed(1) + "%";
+  }
+  function signedPct(c){ return (c > 0 ? "+" : "") + c.toFixed(1) + "%"; }
+
+  var ISSUE = SNAP.issue || {year:"", week:"", label:"", short:""};
+  var DATA_DATE = SNAP.dataDate || SNAP.window.end;
+  var WIN = SNAP.window || {start:DATA_DATE, end:DATA_DATE, days:7};
+  var SOURCES = SNAP.sources || {};
+  var CHECKS = SNAP.checks || {};
+  var VENDORS = (SNAP.vendors || []).slice();
+  if(SNAP.otherVendor) VENDORS.push(SNAP.otherVendor);
+  var OTHER = SNAP.otherVendor || null;
+
+  var totalReq = sum(M, function(m){ return m.req; });
+  var totalTok = sum(M, function(m){ return m.tok; });
+  var sortedReq = M.slice().sort(function(a,b){ return b.req - a.req; });
+  var sortedTok = M.slice().sort(function(a,b){ return b.tok - a.tok; });
+  var sortedAvg = M.slice().sort(function(a,b){ return avgOf(b) - avgOf(a); });
+  var rankReq = new Map(), rankTok = new Map(), rankAvg = new Map();
+  sortedReq.forEach(function(m,i){ rankReq.set(m.slug, i + 1); });
+  sortedTok.forEach(function(m,i){ rankTok.set(m.slug, i + 1); });
+  sortedAvg.forEach(function(m,i){ rankAvg.set(m.slug, i + 1); });
+
+  var vendorAggMap = new Map();
+  M.forEach(function(m){
+    var k = m.vendorKey || m.vendor;
+    if(!vendorAggMap.has(k)) vendorAggMap.set(k, {key:k, name:m.vendor, region:m.region, n:0, req:0, tok:0});
+    var a = vendorAggMap.get(k);
+    a.n += 1; a.req += m.req; a.tok += m.tok;
+  });
+  var vendorAggByReq = Array.from(vendorAggMap.values()).sort(function(a,b){ return b.req - a.req; });
+  var vendorAggByTok = Array.from(vendorAggMap.values()).sort(function(a,b){ return b.tok - a.tok; });
+
+  function vendorCountClause(agg, total, field){
+    var countTxt = agg.n > 1 ? " " + agg.n + " 款" : " ";
+    return esc(agg.name) + countTxt + "占 <b>" + shareOf(agg[field], total).toFixed(1) + "%</b>";
+  }
+
+  /* ============================================================
+     PAGE META / TOPBAR
+     ============================================================ */
+  document.title = "全球大模型 API 调用量排行榜 · " + ISSUE.year + " 第 " + ISSUE.week + " 周 | API Ledger";
+  setText("topbarDate", "数据截至 " + dotDate(DATA_DATE) + " · 第 " + ISSUE.week + " 周");
+  setText("tocUpdated", "更新于 " + shortStamp(SNAP.generatedAt));
+  var tocUp = $(".toc-right");
+  if(tocUp) tocUp.title = "页面生成：" + String(SNAP.generatedAt || "").replace("T", " ");
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  setText("heroEyebrow", "Weekly LLM API Traffic · " + ISSUE.label);
+  setText("h1Issue", ISSUE.year + " / " + ISSUE.short);
+  var heroPeriod = $("#heroPeriod");
+  if(heroPeriod) heroPeriod.innerHTML = "<b>周期</b> 截至 " + shortDate(DATA_DATE) + " 的 7 天";
+
+  var leadV = VENDORS[0] || {name:"—", share:0, chg:null};
+  var leadPhrase;
+  if(leadV.share >= 20){
+    var cheng = Math.max(1, Math.min(9, Math.round(leadV.share / 10)));
+    leadPhrase = esc(leadV.name) + " 一家拿下" + CN_NUM(cheng) + "成文本请求";
+  } else if(leadV.share >= 8){
+    var cheng2 = Math.max(1, Math.round(leadV.share / 10));
+    leadPhrase = esc(leadV.name) + " 领跑，拿下近" + CN_NUM(cheng2) + "成文本请求";
+  } else {
+    leadPhrase = esc(leadV.name) + " 以 " + leadV.share.toFixed(1) + "% 微弱领跑文本请求";
+  }
+  setHTML("heroDek", "一周之内，上榜的 " + M.length + " 款模型被调用 <strong>" + (totalReq / 1e8).toFixed(1) + " 亿次</strong>，处理 <strong>" + (totalTok / 1e12).toFixed(1) + " 万亿 Token</strong>。" + leadPhrase + "；但若看单次调用的“轻重”，榜单会讲出另一个故事。");
+
+  setText("sealText", "OPENROUTER · WEEK " + ISSUE.week + " · LIVE DATA · ");
+  setText("sealWeek", ISSUE.short);
+
+  // Champion card
+  var champ = sortedReq[0];
+  setText("champName", champ.name);
+  setText("champSub", champ.vendorZh);
+  var champReqFmt = fmtReqBig(champ.req);
+  setText("champReqVal", champReqFmt.v);
+  setText("champReqUnit", champReqFmt.u);
+  setText("champTok", (champ.tok / 1e12).toFixed(2) + "T");
+  setText("champAvg", fmtAvg(avgOf(champ)).v);
+  var champChgEl = $("#champChg");
+  if(champChgEl){
+    if(champ.chg === null || champ.chg === undefined){
+      champChgEl.textContent = "NEW";
+      champChgEl.className = "v new";
+      champChgEl.title = "本周新上榜";
+    } else {
+      champChgEl.textContent = signedPct(champ.chg);
+      champChgEl.className = "v " + (champ.chg > 0 ? "up" : champ.chg < 0 ? "down" : "");
+      champChgEl.title = "Token 处理量环比";
+    }
+  }
+  (function heroBars(){
+    var host = $("#champBars");
+    if(!host) return;
+    var max = sortedReq[0].req;
+    host.innerHTML = sortedReq.map(function(m,i){
+      var h = Math.max(2.5, m.req / max * 100);
+      return '<span class="cbar' + (i === 0 ? ' first' : '') + '" style="--h:' + h.toFixed(2) + '%;--d:' + (180 + i * 38) + 'ms" title="' + esc(m.name) + ' · ' + fmtReq(m.req).v + fmtReq(m.req).u + '"></span>';
+    }).join("");
+  })();
+
+  // Stats
+  var topVendorByReq = vendorAggByReq[0];
+  var topVendorByTok = vendorAggByTok[0];
+  setText("stat1Num", (totalReq / 1e8).toFixed(1));
+  setText("stat1Unit", "亿次");
+  setHTML("stat1Desc", "上榜 " + M.length + " 款模型的周请求合计，其中 " + vendorCountClause(topVendorByReq, totalReq, "req") + "。");
+  setText("stat2Num", (totalTok / 1e12).toFixed(1));
+  setText("stat2Unit", "T Token");
+  setHTML("stat2Desc", "上榜 " + M.length + " 款模型的周处理量，其中 " + vendorCountClause(topVendorByTok, totalTok, "tok") + "。");
+
+  var leadVendor = SNAP.vendors && SNAP.vendors[0];
+  var runnerVendor = SNAP.vendors && SNAP.vendors[1];
+  if(leadVendor){
+    setText("stat3Num", leadVendor.share.toFixed(1));
+    setText("stat3Unit", "%");
+    if(runnerVendor){
+      var ratioLead = runnerVendor.share > 0 ? leadVendor.share / runnerVendor.share : 99;
+      if(ratioLead >= 1.5){
+        setHTML("stat3Desc", "周请求份额是第二名 " + esc(runnerVendor.name) + " 的 <b>" + ratioLead.toFixed(1) + " 倍</b>。");
+      } else {
+        setHTML("stat3Desc", "领先第二名 " + esc(runnerVendor.name) + " <b>" + (leadVendor.share - runnerVendor.share).toFixed(1) + " 个百分点</b>。");
+      }
+    } else {
+      setText("stat3Desc", "在 OpenRouter 文本请求中排名第一。");
+    }
+  }
+  var cnModels = M.filter(function(m){ return m.region === "cn"; });
+  var cnCount = cnModels.length;
+  var cnTop10 = sortedReq.slice(0, 10).filter(function(m){ return m.region === "cn"; }).length;
+  setText("stat4Num", String(cnCount));
+  setText("stat4Unit", "/ " + M.length);
+  setHTML("stat4Desc", (cnCount > 0 ? "上榜模型来自中国厂商；" : "上榜模型暂无中国厂商；") + "<b>调用量前 10 名中占 " + cnTop10 + " 席</b>。");
+
+  /* ============================================================
+     TICKER
+     ============================================================ */
+  (function ticker(){
+    var track = $("#tickerTrack");
+    if(!track) return;
+    var items = VENDORS.map(function(v){
+      var chg = '<span class="flat">—</span>';
+      if(v.chg !== null && v.chg !== undefined){
+        if(v.chg > 0) chg = '<span class="up">▲ ' + v.chg + '%</span>';
+        else if(v.chg < 0) chg = '<span class="down">▼ ' + Math.abs(v.chg) + '%</span>';
+        else chg = '<span class="flat">0%</span>';
+      }
+      return '<span class="tk"><b>' + esc(v.name) + '</b> ' + Number(v.share).toFixed(1) + '% ' + chg + '<i class="tk-dot"></i></span>';
+    }).join("");
+    track.innerHTML = '<div class="ticker-group">' + items + '</div><div class="ticker-group">' + items + '</div>';
+  })();
+
+  /* ============================================================
+     VENDOR LEADERBOARD
+     ============================================================ */
+  (function vendors(){
+    if(!SNAP.vendors || !SNAP.vendors.length) return;
+    var v1 = SNAP.vendors[0], v2 = SNAP.vendors[1], v3 = SNAP.vendors[2];
+    var headline;
+    if(v1.share >= 20){
+      var c = Math.max(1, Math.min(9, Math.round(v1.share / 10)));
+      headline = v1.name + " 一家，吃掉" + CN_NUM(c) + "成文本请求";
+    } else if(v1.share >= 8){
+      headline = v1.name + " 领跑，拿下近" + CN_NUM(Math.max(1, Math.round(v1.share / 10))) + "成文本请求";
+    } else {
+      headline = "厂商格局分散，" + v1.name + " 以 " + v1.share.toFixed(1) + "% 微弱领跑";
+    }
+    setText("vendorsTitle", headline);
+    var leadGap = v2 ? v1.share - v2.share : 99;
+    var tailTxt = OTHER ? "前" + CN_NUM(SNAP.vendors.length) + "大厂商之外，其余所有厂商合计" + (OTHER.share <= 10 ? "只剩" : "占") + " " + OTHER.share.toFixed(1) + "%。" : "";
+    var deck = "按 OpenRouter 当周<b>文本请求份额</b>排序，" + esc(v1.name) + " 以 " + v1.share.toFixed(1) + "% " + (leadGap >= 5 ? "断层领先" : "领跑");
+    if(v2 && v3) deck += "，" + esc(v2.name) + " 与 " + esc(v3.name) + " 分列二、三位";
+    deck += "。" + tailTxt;
+    setHTML("vendorsDeck", deck);
+
+    var legend = "<b>地区配色</b>" + (SNAP.regions || []).map(function(r){
+      return '<span class="lg"><i class="i-r-' + esc(r.key) + '"></i>' + esc(r.label) + "</span>";
+    }).join("");
+    setHTML("vendorLegend", legend);
+
+    var host = $("#vendorRows");
+    if(host) host.innerHTML = VENDORS.map(function(v,i){
+      var dcls = (v.chg === null || v.chg === undefined) ? "na" : v.chg > 0 ? "up" : v.chg < 0 ? "down" : "flat";
+      var dtxt = (v.chg === null || v.chg === undefined) ? "—" : (v.chg > 0 ? "+" : "") + v.chg + "%";
+      var cls = "r-" + (v.region || "other");
+      return '<div class="v-row ' + cls + (v.other ? " unlisted-row" : "") + '" role="listitem">'
+        + '<div class="v-rank">' + (v.other ? "—" : pad2(i + 1)) + '</div>'
+        + '<div class="v-id"><span class="v-name">' + esc(v.name) + '</span><span class="v-sub">' + esc(v.zh || "") + '</span></div>'
+        + '<div class="v-bar" role="img" aria-label="' + esc(v.name) + ' 文本请求份额 ' + Number(v.share).toFixed(1) + '%"><span class="v-fill" style="--w:' + v.share + '%;--d:' + (i * 60) + 'ms"></span></div>'
+        + '<div class="v-val">' + Number(v.share).toFixed(1) + '<small>%</small></div>'
+        + '<div class="v-chg ' + dcls + '">' + dtxt + '</div>'
+        + '</div>';
+    }).join("");
+
+    var wk = SOURCES.page && SOURCES.page.weekBegin;
+    setText("vendorSourceNote", "口径：OpenRouter 文本请求份额，" + (wk ? wk + " 当周" : "最新完整周") + "；环比为该厂商请求量较前一周的变化，“—”表示原始榜单未提供环比。地区按厂商总部所在地近似归类，“未单列”不强行划分。");
+
+    // Region card
+    var regs = SNAP.regions || [];
+    var namedSum = 100 - (OTHER ? Number(OTHER.share) : 0);
+    setText("regionDesc", "按上榜厂商总部所在地归类，前" + CN_NUM(SNAP.vendors.length) + "大厂商合计占 " + round1(namedSum).toFixed(1) + "%。");
+    var bar = $("#regionBar");
+    if(bar){
+      bar.setAttribute("aria-label", regs.map(function(r){ return r.label + " " + Number(r.share).toFixed(1) + "%"; }).join("，"));
+      bar.innerHTML = regs.map(function(r){
+        var sh = Number(r.share);
+        return '<div class="region-seg r-' + esc(r.key) + '" style="width:' + sh.toFixed(1) + '%" title="' + esc(r.label) + ' ' + sh.toFixed(1) + '%">' + (sh >= 8.5 ? sh.toFixed(1) + "%" : "") + '</div>';
+      }).join("");
+    }
+    var rl = $("#regionList");
+    if(rl) rl.innerHTML = regs.map(function(r){
+      return '<div class="region-row">'
+        + '<i class="sw-' + esc(r.key) + '"></i>'
+        + '<div><div class="rn">' + esc(r.label) + '</div><div class="rd">' + esc(r.desc || "") + '</div></div>'
+        + '<div class="rv">' + Number(r.share).toFixed(1) + '<small>%</small></div>'
+        + '</div>';
+    }).join("");
+
+    // Equation card (data-driven, with fallback when the top vendor does not exceed the next three combined)
+    var eqF = $("#eqFormula"), eqS = $("#eqFormulaSub"), eqT = $("#eqText");
+    if(eqF && eqS && eqT && SNAP.vendors.length >= 2){
+      var next = SNAP.vendors.slice(1, 4);
+      var sumNext = round1(sum(next, function(v){ return Number(v.share); }));
+      var diff = round1(v1.share - sumNext);
+      if(next.length >= 2 && diff > 0){
+        eqF.innerHTML = v1.share.toFixed(1) + '% <span>=</span> ' + sumNext.toFixed(1) + '% <span>+</span> ' + diff.toFixed(1) + 'pp';
+        var terms = next.map(function(v){ return esc(v.name) + " " + v.share.toFixed(1) + "%"; });
+        var termHtml = terms.length === 3 ? terms[0] + " + " + terms[1] + "<br>+ " + terms[2] : terms.join(" + ");
+        eqS.innerHTML = "其中 " + sumNext.toFixed(1) + "% = " + termHtml;
+        eqT.innerHTML = esc(v1.name) + " 一家的文本请求份额，<b>超过 " + esc(next.map(function(v){ return v.name; }).join("、")) + " " + CN_NUM(next.length) + "家之和</b>，还多出 " + diff.toFixed(1) + " 个百分点。";
+      } else {
+        var top2 = round1(v1.share + v2.share);
+        eqF.innerHTML = v1.share.toFixed(1) + '% <span>+</span> ' + v2.share.toFixed(1) + '% <span>=</span> ' + top2.toFixed(1) + '%';
+        eqS.innerHTML = "前两大厂商合计份额";
+        eqT.innerHTML = esc(v1.name) + " 与 " + esc(v2.name) + " 合计拿下 <b>" + top2.toFixed(1) + "%</b> 的文本请求，头部双寡头格局明显。";
+      }
+    }
+  })();
+
+  /* ============================================================
+     MODEL LEADERBOARD
+     ============================================================ */
+  var top6 = sortedReq.slice(0, 6);
+  var top6Count = new Map();
+  top6.forEach(function(m){ var k = m.vendorKey || m.vendor; top6Count.set(k, (top6Count.get(k) || 0) + 1); });
+  var top6MaxKey = null, top6Max = 0;
+  top6Count.forEach(function(v, k){ if(v > top6Max){ top6Max = v; top6MaxKey = k; } });
+  var top6VendorName = top6MaxKey ? (top6.find(function(m){ return (m.vendorKey || m.vendor) === top6MaxKey; }) || {}).vendor : "";
+  var titleReq = top6Max >= 2 ? ("调用次数榜：前六名里，" + top6VendorName + " 占" + CN_NUM(top6Max) + "席") : ("调用次数榜：" + sortedReq[0].name + " 登顶");
+  var topTokShare = shareOf(sortedTok[0].tok, totalTok);
+  var titleTok = "Token 消耗榜：" + sortedTok[0].name + (topTokShare > 50 ? " 独占过半" : " 登顶");
+  var titleAvg = "单次调用榜：" + sortedAvg[0].name + " 最“重”";
+
+  var METRICS = {
+    req:{
+      key:"req", label:"调用请求数", title:titleReq,
+      colPrimary:"调用请求数", colOther:"Token 处理量",
+      def:"<b>调用请求数</b>：周期内 API 被请求的次数。数值越大，调用越频繁。",
+      val:function(m){ return m.req; }, fmt:fmtReq, other:function(m){ return fmtTok(m.tok); }
+    },
+    tok:{
+      key:"tok", label:"Token 处理量", title:titleTok,
+      colPrimary:"Token 处理量", colOther:"调用请求数",
+      def:"<b>Token 处理量</b>：输入 Token + 输出 Token，更接近算力消耗规模。",
+      val:function(m){ return m.tok; }, fmt:fmtTok, other:function(m){ return fmtReq(m.req); }
+    },
+    avg:{
+      key:"avg", label:"单次调用 Token", title:titleAvg,
+      colPrimary:"单次调用 Token", colOther:"调用请求数",
+      def:"<b>单次调用 Token</b>：Token 处理量 ÷ 调用请求数。数值越大，单次负载越重。",
+      val:function(m){ return avgOf(m); }, fmt:fmtAvg, other:function(m){ return fmtReq(m.req); }
+    }
+  };
+  var state = {metric:"req", expanded:false};
+  var modelRowsEl = $("#modelRows");
+  var metricDefEl = $("#metricDef");
+  var colPrimaryEl = $("#colPrimary");
+  var colOtherEl = $("#colOther");
+  var liveEl = $("#liveRegion");
+
+  function renderModels(){
+    if(!modelRowsEl) return;
+    var metric = METRICS[state.metric];
+    var sorted = M.slice().sort(function(a,b){ return metric.val(b) - metric.val(a); });
+    var max = metric.val(sorted[0]);
+    modelRowsEl.innerHTML = sorted.map(function(m,i){
+      var val = metric.val(m);
+      var p = metric.fmt(val);
+      var o = metric.other(m);
+      var ccls = chgClass(m.chg);
+      var ctxt = modelDelta(m.chg, true);
+      var hidden = i >= 10 && !state.expanded;
+      var w = Math.max(0, val / max * 100);
+      var star = m.byok ? '<sup class="byok-star" title="统计期内 BYOK Token 计入受限">*</sup>' : "";
+      return '<div class="m-row' + (i < 3 ? ' top' : '') + (hidden ? ' extra' : '') + '" role="listitem" data-slug="' + esc(m.slug) + '">'
+        + '<div class="m-rank">' + pad2(i + 1) + '</div>'
+        + '<div class="m-model"><div class="m-id"><span class="m-tile" style="background:' + esc(m.brandBg) + ';color:' + esc(m.brandFg) + '">' + esc(m.mono) + '</span>'
+        + '<div class="m-names"><div class="m-name" title="' + esc(m.name) + (m.byok ? ' · BYOK Token 计入受限' : '') + '">' + esc(m.name) + star + '</div>'
+        + '<div class="m-sub">' + esc(m.vendorZh) + '</div></div></div></div>'
+        + '<div class="m-bar" aria-hidden="true"><span class="m-fill" data-w="' + w.toFixed(2) + '"></span></div>'
+        + '<div class="m-primary"><span class="num">' + p.v + '</span><span class="unit">' + p.u + '</span></div>'
+        + '<div class="m-other"><span class="num">' + o.v + '</span><span class="unit">' + o.u + '</span></div>'
+        + '<div class="m-delta ' + ccls + '">' + ctxt + '</div>'
+        + '</div>';
+    }).join("");
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      $$(".m-fill", modelRowsEl).forEach(function(el){ el.style.width = el.dataset.w + "%"; });
+    }); });
+    if(metricDefEl) metricDefEl.innerHTML = metric.def;
+    setText("modelsTitle", metric.title);
+    if(colPrimaryEl) colPrimaryEl.textContent = metric.colPrimary;
+    if(colOtherEl) colOtherEl.textContent = metric.colOther;
+    if(liveEl) liveEl.textContent = "已按" + metric.label + "降序排列，共 " + sorted.length + " 款模型";
+  }
+
+  $$(".seg button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.dataset.metric;
+      if(!METRICS[key] || state.metric === key) return;
+      state.metric = key;
+      $$(".seg button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      renderModels();
+    });
+  });
+
+  var expandBtn = $("#expandBtn");
+  if(expandBtn){
+    expandBtn.addEventListener("click", function(){
+      state.expanded = !state.expanded;
+      expandBtn.setAttribute("aria-expanded", state.expanded ? "true" : "false");
+      expandBtn.querySelector("span").textContent = state.expanded ? "收起，仅看 Top 10" : "展开全部 " + M.length + " 款模型";
+      renderModels();
+      if(!state.expanded){
+        var sec = $("#models");
+        if(sec && sec.getBoundingClientRect().top < -40) sec.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  }
+  renderModels();
+
+  // Model source note + merged insight (data-driven)
+  (function modelNotes(){
+    var byokNames = M.filter(function(m){ return m.byok; }).map(function(m){ return m.name; });
+    var note = "口径：OpenRouter 周榜，数据截至 " + DATA_DATE + " 的滚动 7 天。“环比”为 Token 处理量较前一周的变化；模型按 OpenRouter 原始口径分版本、分免费变体单列。";
+    if(byokNames.length){
+      note += '带 <b style="color:var(--cream-2)">*</b> 的 ' + esc(byokNames.join("、")) + " 表示统计期内有 BYOK Token 计入受限（原始榜单口径）。";
+    }
+    setHTML("modelSourceNote", note);
+
+    var topTokModel = sortedTok[0];
+    var tv = vendorAggByTok[0];
+    var html = esc(topTokModel.name) + " 单款模型，贡献了上榜 " + M.length + " 款模型 <b><span class=\"num\">" + shareOf(topTokModel.tok, totalTok).toFixed(1) + "%</span> 的 Token</b> 与 <b><span class=\"num\">" + shareOf(topTokModel.req, totalReq).toFixed(1) + "%</span> 的调用请求</b>";
+    if(tv && tv.n > 1){
+      html += "；若合并 " + esc(tv.name) + " 的 " + tv.n + " 款上榜模型，合计 <b><span class=\"num\">" + fmtReq(tv.req).v + " " + fmtReq(tv.req).u + "</span></b>请求、<b><span class=\"num\">" + (tv.tok / 1e12).toFixed(2) + "T</span></b> Token，占 Top " + M.length + " 总请求的 " + shareOf(tv.req, totalReq).toFixed(1) + "%、总 Token 的 " + shareOf(tv.tok, totalTok).toFixed(1) + "%。";
+    } else {
+      html += "，是该平台本周最核心的算力消耗者。";
+    }
+    setHTML("modelInsightText", html);
+  })();
+
+  /* ============================================================
+     SCATTER — requests vs tokens (dynamic log-log, collision-aware labels)
+     ============================================================ */
+  var scatterEl = $("#scatter");
+  var tipEl = $("#chartTip");
+  var pointOrder = [];
+  var REGION_COLOR = {cn:"#EB5428", us:"#1F2019", eu:"#0E7563", other:"#D9A21B"};
+  var REGION_NAME = {cn:"中国厂商", us:"美国厂商", eu:"欧洲厂商", other:"其他厂商"};
+
+  function renderScatter(){
+    if(!scatterEl) return;
+    var W = 760, H = 460, L = 64, R = 26, T = 32, B = 64;
+    var pw = W - L - R, ph = H - T - B;
+    var reqs = M.map(function(m){ return m.req; });
+    var toks = M.map(function(m){ return m.tok; });
+    var lx0 = Math.log10(Math.min.apply(null, reqs)), lx1 = Math.log10(Math.max.apply(null, reqs));
+    var ly0 = Math.log10(Math.min.apply(null, toks)), ly1 = Math.log10(Math.max.apply(null, toks));
+    var sx = Math.max(0.12, (lx1 - lx0) * 0.08), sy = Math.max(0.12, (ly1 - ly0) * 0.09);
+    var xd = [Math.pow(10, lx0 - sx), Math.pow(10, lx1 + sx)];
+    var yd = [Math.pow(10, ly0 - sy), Math.pow(10, ly1 + sy)];
+    var lxmin = Math.log10(xd[0]), lxmax = Math.log10(xd[1]);
+    var lymin = Math.log10(yd[0]), lymax = Math.log10(yd[1]);
+    function X(v){ return L + (Math.log10(v) - lxmin) / (lxmax - lxmin) * pw; }
+    function Y(v){ return T + (lymax - Math.log10(v)) / (lymax - lymin) * ph; }
+    var maxTok = Math.max.apply(null, toks);
+    function radius(m){ return 4.4 + Math.sqrt(m.tok / maxTok) * 15.8; }
+
+    var xTicks = [2.5e7,5e7,1e8,2e8,5e8,1e9,2e9,5e9,1e10];
+    if(xd[0] < 1.4e7) xTicks.unshift(1e7);
+    xTicks = xTicks.filter(function(v){ return v >= xd[0] * 1.03 && v <= xd[1] * 0.97; });
+    var yTicks = [5e11,1e12,2e12,5e12,1e13,2e13,5e13,1e14,2e14,5e14];
+    yTicks = yTicks.filter(function(v){ return v >= yd[0] * 1.03 && v <= yd[1] * 0.97; });
+    function fmtTickX(v){
+      if(v >= 1e8){ var yi = v / 1e8; return (Math.abs(yi - Math.round(yi)) < 0.01 ? Math.round(yi) : yi.toFixed(1)) + "亿"; }
+      return nf.format(Math.round(v / 1e4)) + "万";
+    }
+    function fmtTickY(v){
+      if(v >= 1e12){ var t = v / 1e12; return (Math.abs(t - Math.round(t)) < 0.01 ? Math.round(t) : t.toFixed(1)) + "T"; }
+      return Math.round(v / 1e9) + "B";
+    }
+
+    var s = '<rect x="' + L + '" y="' + T + '" width="' + pw + '" height="' + ph + '" fill="#F6F2E8"/>';
+    xTicks.forEach(function(v){
+      var x = X(v).toFixed(1);
+      s += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (T + ph) + '" stroke="#D8D0BF" stroke-width="1" stroke-dasharray="1 4"/>';
+      s += '<text class="axis-tick" x="' + x + '" y="' + (T + ph + 20) + '" text-anchor="middle">' + fmtTickX(v) + '</text>';
+    });
+    yTicks.forEach(function(v){
+      var y = Y(v).toFixed(1);
+      s += '<line x1="' + L + '" y1="' + y + '" x2="' + (L + pw) + '" y2="' + y + '" stroke="#D8D0BF" stroke-width="1" stroke-dasharray="1 4"/>';
+      s += '<text class="axis-tick" x="' + (L - 10) + '" y="' + (Number(y) + 3.2).toFixed(1) + '" text-anchor="end">' + fmtTickY(v) + '</text>';
+    });
+    s += '<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ph) + '" stroke="#BDB5A4" stroke-width="1"/>';
+    s += '<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (L + pw) + '" y2="' + (T + ph) + '" stroke="#BDB5A4" stroke-width="1"/>';
+
+    // Iso-line: 50k tokens per request
+    (function iso(){
+      var avg = 50000;
+      var x1 = Math.max(xd[0], yd[0] / avg), x2 = Math.min(xd[1], yd[1] / avg);
+      if(x2 <= x1) return;
+      var px1 = X(x1), py1 = Y(avg * x1), px2 = X(x2), py2 = Y(avg * x2);
+      s += '<line x1="' + px1.toFixed(1) + '" y1="' + py1.toFixed(1) + '" x2="' + px2.toFixed(1) + '" y2="' + py2.toFixed(1) + '" stroke="#B7AE9C" stroke-width="1.2" stroke-dasharray="5 5"/>';
+    })();
+
+    s += '<text class="axis-label" x="' + (L + pw) + '" y="' + (H - 16) + '" text-anchor="end">周调用请求数（次，对数刻度）→</text>';
+    s += '<text class="axis-label" x="18" y="' + (T + ph) + '" transform="rotate(-90 18 ' + (T + ph) + ')" text-anchor="start">周 Token 处理量（对数刻度）→</text>';
+
+    pointOrder = M.slice().sort(function(a,b){ return a.tok - b.tok; });
+    pointOrder.forEach(function(m, idx){
+      var x = X(m.req), y = Y(m.tok), r = radius(m);
+      var fill = REGION_COLOR[m.region] || REGION_COLOR.other;
+      var aria = m.name + "，" + (REGION_NAME[m.region] || "其他厂商") + "，周调用 " + fmtReq(m.req).v + fmtReq(m.req).u + "，Token 处理量 " + fmtTok(m.tok).v + "T，单次调用 " + fmtAvg(avgOf(m)).v + " Token，环比 " + modelDelta(m.chg, false);
+      s += '<g class="pt" tabindex="0" role="button" data-idx="' + idx + '" aria-label="' + esc(aria) + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')">'
+        + '<circle class="halo" r="' + (r + 5).toFixed(1) + '" fill="none" stroke="' + fill + '" stroke-width="1.4"/>'
+        + '<circle class="dot" r="' + r.toFixed(1) + '" fill="' + fill + '" fill-opacity=".86" stroke="#FAF7EF" stroke-width="1.5"/>'
+        + '</g>';
+    });
+
+    // Direct labels: top by requests + top by tokens + heaviest per call, placed with a simple collision scorer.
+    var priority = [];
+    sortedReq.slice(0, 5).forEach(function(m){ priority.push(m); });
+    sortedTok.slice(0, 5).forEach(function(m){ priority.push(m); });
+    sortedAvg.slice(0, 2).forEach(function(m){ priority.push(m); });
+    var chosen = [];
+    priority.forEach(function(m){ if(!chosen.some(function(x){ return x.slug === m.slug; })){ chosen.push(m); } });
+    chosen = chosen.slice(0, 9);
+    var bubbles = M.map(function(m){ return {x:X(m.req), y:Y(m.tok), r:radius(m)}; });
+    var placed = [];
+    var labelSvg = "";
+    function textW(t){ var w = 0; for(var i = 0; i < t.length; i++){ w += t.charCodeAt(i) > 255 ? 11 : 6.3; } return Math.max(24, w); }
+    chosen.forEach(function(m){
+      var bx = X(m.req), by = Y(m.tok), rr = radius(m) + 5;
+      var text = m.name.length > 26 ? m.name.slice(0, 25) + "…" : m.name;
+      var w = textW(text) + 5, h = 13;
+      var cands = [
+        {anchor:"middle", dx:0, dy:-(rr + 7)}, {anchor:"middle", dx:0, dy:(rr + 16)},
+        {anchor:"start", dx:rr + 6, dy:4}, {anchor:"end", dx:-(rr + 6), dy:4},
+        {anchor:"start", dx:rr + 2, dy:-(rr + 2)}, {anchor:"end", dx:-(rr + 2), dy:-(rr + 2)},
+        {anchor:"start", dx:rr + 2, dy:(rr + 11)}, {anchor:"end", dx:-(rr + 2), dy:(rr + 11)},
+        {anchor:"middle", dx:0, dy:-(rr + 20)}, {anchor:"middle", dx:0, dy:(rr + 29)}
+      ];
+      var best = null;
+      cands.forEach(function(c, ci){
+        var tx = bx + c.dx, ty = by + c.dy;
+        var x0 = c.anchor === "middle" ? tx - w / 2 : c.anchor === "end" ? tx - w : tx;
+        var rect = {x0:x0, y0:ty - h + 3, x1:x0 + w, y1:ty + 3};
+        var score = ci * 0.35; // slight preference for earlier candidates
+        if(rect.x0 < L + 3) score += (L + 3 - rect.x0) * 3;
+        if(rect.x1 > L + pw - 3) score += (rect.x1 - (L + pw - 3)) * 3;
+        if(rect.y0 < T + 3) score += (T + 3 - rect.y0) * 3;
+        if(rect.y1 > T + ph - 3) score += (rect.y1 - (T + ph - 3)) * 3;
+        placed.forEach(function(q){
+          var ox = Math.min(rect.x1, q.x1) - Math.max(rect.x0, q.x0);
+          var oy = Math.min(rect.y1, q.y1) - Math.max(rect.y0, q.y0);
+          if(ox > 0 && oy > 0) score += ox * oy * 2.2 + 34;
+        });
+        bubbles.forEach(function(b){
+          var cx = Math.max(rect.x0, Math.min(b.x, rect.x1));
+          var cy = Math.max(rect.y0, Math.min(b.y, rect.y1));
+          var d = Math.sqrt((cx - b.x) * (cx - b.x) + (cy - b.y) * (cy - b.y));
+          if(d < b.r + 2.5) score += (b.r + 2.5 - d) * 18 + 22;
+        });
+        if(!best || score < best.score) best = {score:score, c:c, rect:rect, tx:tx, ty:ty};
+      });
+      placed.push(best.rect);
+      labelSvg += '<text x="' + best.tx.toFixed(1) + '" y="' + best.ty.toFixed(1) + '" text-anchor="' + best.c.anchor + '">' + esc(text) + '</text>';
+    });
+    s += '<g class="pt-labels" aria-hidden="true">' + labelSvg + '</g>';
+    scatterEl.innerHTML = s;
+
+    $$(".pt", scatterEl).forEach(function(g){
+      var idx = Number(g.dataset.idx);
+      var show = function(clientX, clientY){ showTip(idx, clientX, clientY); };
+      g.addEventListener("pointerenter", function(e){ show(e.clientX, e.clientY); });
+      g.addEventListener("pointermove", function(e){ show(e.clientX, e.clientY); });
+      g.addEventListener("pointerleave", hideTip);
+      g.addEventListener("focus", function(){
+        var r = g.getBoundingClientRect();
+        show(r.left + r.width / 2, r.top + r.height / 2);
+      });
+      g.addEventListener("blur", hideTip);
+    });
+  }
+
+  function showTip(idx, cx, cy){
+    var m = pointOrder[idx];
+    if(!m || !tipEl) return;
+    var rr = rankReq.get(m.slug);
+    var ccls = (m.chg === null || m.chg === undefined) ? "" : m.chg > 0 ? "up" : m.chg < 0 ? "down" : "";
+    var chgTxt = (m.chg === null || m.chg === undefined) ? "NEW · 本周新上榜" : modelDelta(m.chg, true);
+    tipEl.innerHTML = '<div class="tip-top"><span>' + esc(REGION_NAME[m.region] || "其他厂商") + ' · 调用量第 ' + rr + '</span><span>' + esc(ISSUE.short) + '</span></div>'
+      + '<h4>' + esc(m.name) + (m.byok ? ' <span style="color:var(--accent-light)">*</span>' : '') + '</h4>'
+      + '<div class="tip-sub">' + esc(m.vendorZh) + '</div>'
+      + '<div class="tip-row"><span>周调用请求</span><span>' + fmtReq(m.req).v + ' ' + fmtReq(m.req).u + '</span></div>'
+      + '<div class="tip-row"><span>Token 处理量</span><span>' + fmtTok(m.tok).v + 'T</span></div>'
+      + '<div class="tip-row"><span>单次调用 Token</span><span>' + fmtAvg(avgOf(m)).v + '</span></div>'
+      + '<div class="tip-row"><span>Token 量环比</span><span class="' + ccls + '">' + chgTxt + '</span></div>';
+    tipEl.classList.add("show");
+    tipEl.setAttribute("aria-hidden", "false");
+    var tw = 244, margin = 10, half = tw / 2;
+    var left = Math.max(half + margin, Math.min(window.innerWidth - half - margin, cx));
+    var below = cy < 250;
+    tipEl.classList.toggle("below", below);
+    tipEl.style.left = left + "px";
+    tipEl.style.top = Math.max(8, cy) + "px";
+  }
+  function hideTip(){
+    if(!tipEl) return;
+    tipEl.classList.remove("show");
+    tipEl.setAttribute("aria-hidden", "true");
+  }
+  window.addEventListener("scroll", hideTip, {passive:true});
+  window.addEventListener("resize", hideTip);
+  if(scatterEl) renderScatter();
+
+  /* ============================================================
+     MATRIX INSIGHTS + STRENGTH TOP 5
+     ============================================================ */
+  (function matrix(){
+    setHTML("matrixDeck", "把 " + M.length + " 款模型放进同一张双对数坐标图：横轴是周调用请求数，纵轴是周 Token 处理量。越靠右，调用越频繁；越靠上，算力消耗越大；落在虚线以上，说明单次调用更“重”。");
+    var counts = {cn:0, us:0, eu:0, other:0};
+    M.forEach(function(m){ counts[m.region] = (counts[m.region] || 0) + 1; });
+    var legendHtml = "";
+    [["cn","中国厂商"],["us","美国厂商"],["eu","欧洲厂商"],["other","其他厂商"]].forEach(function(pair){
+      if(counts[pair[0]]) legendHtml += '<span class="lg"><i style="background:' + REGION_COLOR[pair[0]] + '"></i>' + pair[1] + ' ' + counts[pair[0]] + '</span>';
+    });
+    setHTML("chartLegend", legendHtml);
+
+    // Light & frequent: lowest avg tokens per call among the top 3 most-requested models
+    var lightList = sortedReq.slice(0, 3);
+    var light = lightList.slice().sort(function(a,b){ return avgOf(a) - avgOf(b); })[0];
+    var lightRatio = avgOf(light) > 0 ? avgOf(sortedReq[0]) / avgOf(light) : 0;
+    setText("lightAvg", fmtAvg(avgOf(light)).v);
+    setText("lightTitle", light.name);
+    var lightCmp = "";
+    if(lightRatio >= 1.5 && light.slug !== sortedReq[0].slug){
+      lightCmp = "单次负载约为 " + esc(sortedReq[0].name) + " 的 <b>1/" + Math.round(lightRatio) + "</b>";
+    } else if(light.slug !== sortedReq[0].slug){
+      lightCmp = "单次负载比 " + esc(sortedReq[0].name) + " 低 <b>" + ((1 - avgOf(light) / avgOf(sortedReq[0])) * 100).toFixed(0) + "%</b>";
+    } else {
+      lightCmp = "在高频模型中单次负载最轻";
+    }
+    var lightVerb = rankTok.get(light.slug) > rankReq.get(light.slug) ? "却只消耗" : "并消耗";
+    setHTML("lightText", "<b>" + fmtReq(light.req).v + " " + fmtReq(light.req).u + "</b>调用排第 " + rankReq.get(light.slug) + "，" + lightVerb + " <b>" + fmtTok(light.tok).v + "T</b> Token（第 " + rankTok.get(light.slug) + "）；" + lightCmp + "。");
+
+    // Heavy & rare: among the top 10 by tokens, the model with the largest (request-rank minus token-rank)
+    var heavyPool = sortedTok.slice(0, Math.min(10, M.length));
+    var heavy = heavyPool.slice().sort(function(a,b){
+      var da = rankReq.get(a.slug) - rankTok.get(a.slug), db = rankReq.get(b.slug) - rankTok.get(b.slug);
+      return db - da || avgOf(b) - avgOf(a) || rankReq.get(b.slug) - rankReq.get(a.slug);
+    })[0];
+    setText("heavyAvg", fmtAvg(avgOf(heavy)).v);
+    setText("heavyTitle", heavy.name);
+    var heavyVerb = rankTok.get(heavy.slug) < rankReq.get(heavy.slug) ? "却消耗" : "录得";
+    setHTML("heavyText", "仅 <b>" + fmtReq(heavy.req).v + " " + fmtReq(heavy.req).u + "</b>调用（第 " + rankReq.get(heavy.slug) + "），" + heavyVerb + " <b>" + fmtTok(heavy.tok).v + "T</b> Token（第 " + rankTok.get(heavy.slug) + "）；单次调用负载排 Top " + M.length + " <b>第 " + rankAvg.get(heavy.slug) + " 重</b>。");
+
+    var host = $("#strengthList");
+    if(host){
+      var top = sortedAvg.slice(0, 5);
+      var maxAvg = avgOf(top[0]);
+      host.innerHTML = top.map(function(m,i){
+        var a = avgOf(m);
+        return '<div class="strength-row">'
+          + '<span class="sr-i">' + pad2(i + 1) + '</span>'
+          + '<span class="sr-n">' + esc(m.name) + '</span>'
+          + '<span class="sr-v">' + fmtAvg(a).v + '</span>'
+          + '<span class="strength-bar"><i class="strength-fill" style="--w:' + (a / maxAvg * 100).toFixed(1) + '%"></i></span>'
+          + '</div>';
+      }).join("");
+    }
+  })();
+
+  /* ============================================================
+     SIGNALS — movers, editor note, apps
+     ============================================================ */
+  (function signals(){
+    var withChg = M.filter(function(m){ return m.chg !== null && m.chg !== undefined; });
+    var positives = withChg.filter(function(m){ return m.chg > 0; }).sort(function(a,b){ return b.chg - a.chg; });
+    var negatives = withChg.filter(function(m){ return m.chg < 0; }).sort(function(a,b){ return a.chg - b.chg; });
+    var newcomers = M.filter(function(m){ return m.chg === null || m.chg === undefined; }).sort(function(a,b){ return b.tok - a.tok; });
+    var newSlots = Math.min(2, newcomers.length);
+    var risers = newcomers.slice(0, newSlots).concat(positives.slice(0, Math.max(0, 5 - newSlots))).slice(0, 5);
+    var fallers = negatives.slice(0, 5);
+
+    function row(m, i, isNew){
+      return '<div class="mover-row">'
+        + '<span class="mover-idx">' + pad2(i + 1) + '</span>'
+        + '<div style="min-width:0"><div class="mover-name">' + esc(m.name) + '</div><div class="mover-vendor">' + esc(m.vendorZh) + '</div></div>'
+        + '<span class="mover-tok">' + fmtTok(m.tok).v + 'T</span>'
+        + (isNew ? '<span class="mover-chg new">NEW</span>' : '<span class="mover-chg">' + (m.chg > 0 ? "+" : "") + m.chg.toFixed(1) + '%</span>')
+        + '</div>';
+    }
+    var rEl = $("#riserRows"), fEl = $("#fallerRows");
+    if(rEl) rEl.innerHTML = risers.map(function(m,i){ return row(m, i, m.chg === null || m.chg === undefined); }).join("") || '<div class="mover-row"><div></div><div class="mover-vendor">本周无上升模型</div></div>';
+    if(fEl) fEl.innerHTML = fallers.map(function(m,i){ return row(m, i, false); }).join("") || '<div class="mover-row"><div></div><div class="mover-vendor">本周无回落模型</div></div>';
+
+    var parts = [];
+    if(positives[0]) parts.push(esc(positives[0].name) + " 以 +" + positives[0].chg.toFixed(1) + "% 领涨");
+    if(newcomers[0]) parts.push(esc(newcomers[0].name) + " 新上榜即达 " + fmtTok(newcomers[0].tok).v + "T Token");
+    if(negatives[0]) parts.push(esc(negatives[0].name) + " 回落 " + Math.abs(negatives[0].chg).toFixed(1) + "%，跌幅最大");
+    setHTML("signalsDeck", parts.length ? ("按 Token 处理量环比（较前一周）观察：<b>" + parts.join("；") + "</b>。版本切换与新品发布，往往是周榜最大的扰动项。") : "本周上榜模型的 Token 处理量环比数据暂未提供，先看下方的结构与流向观察。");
+
+    var tv = vendorAggByTok[0];
+    var note = "涨跌之外，头部格局依然稳固：" + esc(tv.name) + " 合计占 Top " + M.length + " 总 Token 的 <b>" + shareOf(tv.tok, totalTok).toFixed(1) + "%</b>";
+    if(newcomers[0]){
+      note += "；新上榜的 " + esc(newcomers[0].name) + " 直接以 <b>" + fmtTok(newcomers[0].tok).v + "T</b> 位列 Token 榜第 " + rankTok.get(newcomers[0].slug);
+    }
+    if(positives[0]){
+      note += "；" + esc(positives[0].name) + " 以 <b>+" + positives[0].chg.toFixed(1) + "%</b> 成为本周 Token 增速最快的模型";
+    }
+    note += "。";
+    setHTML("editorNote", note);
+
+    // Apps (official Data API, trailing 7 days)
+    var apps = (SNAP.apps || []).slice(0, 10);
+    if(!apps.length) return;
+    var totalApps = sum(apps, function(a){ return a.tok; });
+    var top3 = apps.slice(0, 3);
+    var top3Tok = sum(top3, function(a){ return a.tok; });
+    var top3Share = shareOf(top3Tok, totalApps);
+    setText("appsBig", top3Share.toFixed(1) + "%");
+    setHTML("appsCopy", "在 OpenRouter 近 7 天 Token 处理量最高的 " + apps.length + " 个公开应用中，头部集中度依然很高。" + esc(top3[0].name) + "、" + esc(top3[1].name) + " 与 " + esc(top3[2].name) + " 三者合计消耗 <b>" + (top3Tok / 1e12).toFixed(2) + "T Token</b>，占 Top " + apps.length + " 总 Token 的 <b>" + top3Share.toFixed(1) + "%</b>。");
+    var aw = SNAP.appsWindow || {start:WIN.start, end:WIN.end};
+    setText("appsFoot", "按近 7 天（" + shortDate(aw.start) + " 至 " + shortDate(aw.end) + "）Token 处理量排序；仅统计选择公开用量追踪的应用。Top " + apps.length + " 合计 " + (totalApps / 1e12).toFixed(2) + "T Token。");
+    var max = apps[0].tok;
+    function mk(a, i){
+      return '<div class="app-row' + (i < 3 ? ' hot' : '') + '">'
+        + '<span class="app-rank">' + pad2(i + 1) + '</span>'
+        + '<span class="app-name">' + esc(a.name) + '</span>'
+        + '<span class="app-val">' + fmtTokApp(a.tok) + '</span>'
+        + '<span class="app-track" aria-hidden="true"><i class="app-fill" style="--w:' + (a.tok / max * 100).toFixed(2) + '%;--d:' + (i * 55) + 'ms"></i></span>'
+        + '</div>';
+    }
+    var c1 = $("#appCol1"), c2 = $("#appCol2");
+    if(c1) c1.innerHTML = apps.slice(0, 5).map(function(a,i){ return mk(a, i); }).join("");
+    if(c2) c2.innerHTML = apps.slice(5, 10).map(function(a,i){ return mk(a, i + 5); }).join("");
+  })();
+
+  /* ============================================================
+     METHOD / SOURCE / FOOTER
+     ============================================================ */
+  (function meta(){
+    var wk = SOURCES.page && SOURCES.page.weekBegin;
+    var tier = (SOURCES.api && SOURCES.api.keyTier) === "paid" ? "Paid" : "Free";
+    var byok = CHECKS.byok_exceptions || [];
+    var tagHtml = '<span class="method-tag">样本：OpenRouter 公开路由</span>'
+      + '<span class="method-tag">周榜截至 ' + esc(DATA_DATE) + '</span>'
+      + '<span class="method-tag">' + (wk ? "份额截至 " + esc(wk) + " 当周" : "份额：最新完整周") + '</span>'
+      + '<span class="method-tag">刷新：' + esc(shortStamp(SNAP.generatedAt)) + '</span>';
+    setHTML("methodTags", tagHtml);
+    var cite = "<b>Source:</b> OpenRouter (openrouter.ai/rankings), as of " + esc(SNAP.dataAsOf || DATA_DATE) + ". Licensed under CC BY 4.0. 本页为独立可视化，与 OpenRouter 无隶属关系；榜单仅反映调用规模，不代表模型能力、质量或性价比。";
+    setHTML("citation", cite);
+    var total = CHECKS.tokens_total || M.length;
+    var verified = CHECKS.tokens_verified;
+    var info = '<b>双通道校验</b>：API Key 有效（' + tier + '）· Token ' + (verified != null ? verified : "—") + '/' + total + ' 一致';
+    if(byok.length) info += '（' + byok.length + ' 项 BYOK 口径差异：' + esc(byok.map(function(x){ return x.name; }).join("、")) + '）';
+    if(CHECKS.days_official) info += ' · 官方日榜覆盖 ' + CHECKS.days_official + ' 天';
+    info += ' · 请求数 / 份额来自公开榜单页 · 应用榜来自官方 API';
+    setHTML("refreshInfo", '<span class="ri-dot"></span><span>' + info + '</span>');
+    setText("footerMeta", "API LEDGER / " + ISSUE.label + " · 数据截至 " + DATA_DATE + " · 页面生成于 " + shortStamp(SNAP.generatedAt));
+    setText("footerCite", "Source: OpenRouter (openrouter.ai/rankings), as of " + (SNAP.dataAsOf || DATA_DATE) + " · CC BY 4.0");
+  })();
+
+  /* ============================================================
+     REVEAL ON SCROLL + TOC ACTIVE / PROGRESS
+     ============================================================ */
+  (function reveal(){
+    var els = $$(".reveal");
+    if(!("IntersectionObserver" in window)){ els.forEach(function(el){ el.classList.add("in-view"); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in-view"); io.unobserve(en.target); }
+      });
+    }, {threshold:.1, rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(el){ io.observe(el); });
+  })();
+
+  (function scrollSpy(){
+    var links = $$(".toc-link");
+    var sections = links.map(function(a){ return document.getElementById(a.dataset.target); }).filter(Boolean);
+    var bar = $("#tocProgress");
+    var ticking = false;
+    function update(){
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var p = docH > 0 ? Math.max(0, Math.min(1, y / docH)) : 0;
+      if(bar) bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      var current = sections.length ? sections[0].id : "";
+      sections.forEach(function(sec){ if(sec.getBoundingClientRect().top <= 150) current = sec.id; });
+      links.forEach(function(a){ a.classList.toggle("active", a.dataset.target === current); });
+    }
+    function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    window.addEventListener("resize", onScroll);
+    update();
+  })();
+
+})();
+</script>
+</body>
+</html>
